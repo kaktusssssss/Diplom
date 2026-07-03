@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block title %}Договор №{{ contract.номер }} - TerraLink Docs{% endblock %}
+
+{% block styles %}
+{{ super() }}
+<style>
+.contract-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #F1F1F1;
+    border-radius: 8px;
+}
+
+.contract-header {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contract-header h1 {
+    color: #162E3C;
+    font-size: 24px;
+}
+
+.contract-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #162E3C;
+    color: white;
+    border: none;
+}
+
+.btn-secondary {
+    background: #f5f5f5;
+    color: #162E3C;
+    border: 1px solid #ddd;
+}
+
+.btn-primary:hover {
+    background: #49616E;
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+.contract-section {
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.contract-section h2 {
+    color: #162E3C;
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #FAD240;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-weight: bold;
+    color: #162E3C;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 16px;
+    color: #333;
+}
+
+.conditions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.condition-item {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.condition-label {
+    font-weight: bold;
+    color: #162E3C;
+    margin-bottom: 10px;
+}
+
+.condition-value {
+    font-size: 18px;
+    color: #FAD240;
+    font-weight: bold;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contract-container">
+    <div class="contract-header">
+        <h1>Договор №{{ contract.номер }} от {{ contract.дата }}</h1>
+        <div class="contract-actions">
+            <a href="/contracts/edit/{{ contract.id }}" class="btn btn-primary">Редактировать</a>
+            <a href="/contracts" class="btn btn-secondary">← Назад к списку</a>
+        </div>
+    </div>
+    
+    <!-- Основная информация -->
+    <div class="contract-section">
+        <h2>Основная информация</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">Номер записи</span>
+                <span class="info-value">{{ contract.id }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Номер договора</span>
+                <span class="info-value">{{ contract.номер }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Дата договора</span>
+                <span class="info-value">{{ contract.дата }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Клиент</span>
+                <span class="info-value">{{ contract.клиент }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Дата подписания</span>
+                <span class="info-value">{{ contract.дата_подписания }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Срок действия до</span>
+                <span class="info-value">{{ contract.пункт_8_1 }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Пункт 2 (сроки уведомлений) -->
+    <div class="contract-section">
+        <h2>Пункт 2. Сроки уведомлений</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">п.2.1.10 - Срок предоставления Акта (дней)</span>
+                <span class="info-value">{{ contract.пункт_2_1_10 }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">п.2.1.11 - Срок уведомления об изменении тарифов (дней)</span>
+                <span class="info-value">{{ contract.пункт_2_1_11 }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">п.2.5.2 - Срок уведомления о расторжении (дней)</span>
+                <span class="info-value">{{ contract.пункт_2_5_2 }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Пункт 3 (заявки и авансы) -->
+    <div class="contract-section">
+        <h2>Пункт 3. Заявки и авансы</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">п.3.2 - Срок подачи заявки (дней)</span>
+                <span class="info-value">{{ contract.пункт_3_2 }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">п.3.4 - Аванс (% от стоимости)</span>
+                <span class="info-value">{{ contract.пункт_3_4 }}%</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">п.3.5 - Срок отказа от отправки (дней)</span>
+                <span class="info-value">{{ contract.пункт_3_5 }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">п.3.9 - Срок подписания Акта (дней)</span>
+                <span class="info-value">{{ contract.пункт_3_9 }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Пункт 4 (оплата) -->
+    <div class="contract-section">
+        <h2>Пункт 4. Оплата</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">п.4.2 - Срок предоплаты (дней)</span>
+                <span class="info-value">{{ contract.пункт_4_2 }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">п.4.4 - Срок возврата переплаты (дней)</span>
+                <span class="info-value">{{ contract.пункт_4_4 }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Пункт 5 (ответственность) -->
+    <div class="contract-section">
+        <h2>Пункт 5. Ответственность</h2>
+        <div class="conditions-grid">
+            <div class="condition-item">
+                <div class="condition-label">Пеня за просрочку (п.5.3)</div>
+                <div class="condition-value">{{ contract.пункт_5_3_пеня }}%</div>
+                <div class="condition-label">Максимум (п.5.3)</div>
+                <div class="condition-value">{{ contract.пункт_5_3_не_более }}%</div>
+            </div>
+            <div class="condition-item">
+                <div class="condition-label">Пеня за просрочку платежа (п.5.4)</div>
+                <div class="condition-value">{{ contract.пункт_5_4_пеня }}%</div>
+                <div class="condition-label">Максимум (п.5.4)</div>
+                <div class="condition-value">{{ contract.пункт_5_4_не_более }}%</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TerraLink Docs{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tables.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    {% block styles %}{% endblock %}
+</head>
+<body>
+    <header>
+        <!-- Ваш header код -->
+        <div class="container">
+            <div class="icon-container">
+                <div class="logo-svg">
+                    <img src="{{ url_for('static', filename='images/Vector.svg') }}" alt="">
+                    <h1 class="header_title">Магистраль <!--<span class="header_title2">Docs</span>--></h1>
+                </div>
+            </div>
+
+<!--            <div class="search">-->
+<!--                <span class="search-text">Поиск...</span>-->
+<!--                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">-->
+<!--                    <path d="M9.5 3C11.2239 3 12.8772 3.68482 14.0962 4.90381C15.3152 6.12279 16 7.77609 16 9.5C16 11.11 15.41 12.59 14.44 13.73L14.71 14H15.5L20.5 19L19 20.5L14 15.5V14.71L13.73 14.44C12.5504 15.4465 11.0506 15.9996 9.5 16C7.77609 16 6.12279 15.3152 4.90381 14.0962C3.68482 12.8772 3 11.2239 3 9.5C3 7.77609 3.68482 6.12279 4.90381 4.90381C6.12279 3.68482 7.77609 3 9.5 3ZM9.5 5C7 5 5 7 5 9.5C5 12 7 14 9.5 14C12 14 14 12 14 9.5C14 7 12 5 9.5 5Z" fill="#162E3C"/>-->
+<!--                </svg>-->
+<!--            </div>-->
+<!--            <div class="user">-->
+<!--                <svg width="45" height="45" viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">-->
+<!--                    <path d="M22.5 36C17.8125 36 13.6687 33.6 11.25 30C11.3063 26.25 18.75 24.1875 22.5 24.1875C26.25 24.1875 33.6938 26.25 33.75 30C32.5107 31.846 30.8363 33.3588 28.8744 34.4051C26.9126 35.4515 24.7234 35.9992 22.5 36ZM22.5 9.375C23.9918 9.375 25.4226 9.96763 26.4775 11.0225C27.5324 12.0774 28.125 13.5082 28.125 15C28.125 16.4918 27.5324 17.9226 26.4775 18.9775C25.4226 20.0324 23.9918 20.625 22.5 20.625C21.0082 20.625 19.5774 20.0324 18.5225 18.9775C17.4676 17.9226 16.875 16.4918 16.875 15C16.875 13.5082 17.4676 12.0774 18.5225 11.0225C19.5774 9.96763 21.0082 9.375 22.5 9.375ZM22.5 3.75C20.0377 3.75 17.5995 4.23498 15.3247 5.17726C13.0498 6.11953 10.9828 7.50065 9.24175 9.24175C5.72544 12.7581 3.75 17.5272 3.75 22.5C3.75 27.4728 5.72544 32.2419 9.24175 35.7583C10.9828 37.4994 13.0498 38.8805 15.3247 39.8227C17.5995 40.765 20.0377 41.25 22.5 41.25C27.4728 41.25 32.2419 39.2746 35.7583 35.7583C39.2746 32.2419 41.25 27.4728 41.25 22.5C41.25 12.1312 32.8125 3.75 22.5 3.75Z" fill="#162E3C"/>-->
+<!--                    </svg>-->
+<!--                <span class="username">Иванов И. И.</span>-->
+<!--            </div>-->
+<!--            <div class="notification">-->
+<!--                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">-->
+<!--                    <mask id="path-1-inside-1_52_649" fill="white">-->
+<!--                    <path d="M30 24.2857V25.7143H0V24.2857L3.33333 21.4286V12.8571C3.33333 8.42857 6.71667 4.52857 11.6667 3.27143V2.85714C11.6667 2.09938 12.0179 1.37266 12.643 0.836838C13.2681 0.301019 14.1159 0 15 0C15.8841 0 16.7319 0.301019 17.357 0.836838C17.9821 1.37266 18.3333 2.09938 18.3333 2.85714V3.27143C23.2833 4.52857 26.6667 8.42857 26.6667 12.8571V21.4286L30 24.2857ZM18.3333 27.1429C18.3333 27.9006 17.9821 28.6273 17.357 29.1632C16.7319 29.699 15.8841 30 15 30C14.1159 30 13.2681 29.699 12.643 29.1632C12.0179 28.6273 11.6667 27.9006 11.6667 27.1429"/>-->
+<!--                    </mask>-->
+<!--                    <path d="M30 24.2857H32V23.3658L31.3016 22.7672L30 24.2857ZM30 25.7143V27.7143H32V25.7143H30ZM0 25.7143H-2V27.7143H0V25.7143ZM0 24.2857L-1.30158 22.7672L-2 23.3658V24.2857H0ZM3.33333 21.4286L4.63492 22.9471L5.33333 22.3484V21.4286H3.33333ZM11.6667 3.27143L12.159 5.20989L13.6667 4.82698V3.27143H11.6667ZM15 0V-2V0ZM18.3333 3.27143H16.3333V4.82698L17.841 5.20989L18.3333 3.27143ZM26.6667 21.4286H24.6667V22.3484L25.3651 22.9471L26.6667 21.4286ZM30 24.2857H28V25.7143H30H32V24.2857H30ZM30 25.7143V23.7143H0V25.7143V27.7143H30V25.7143ZM0 25.7143H2V24.2857H0H-2V25.7143H0ZM0 24.2857L1.30158 25.8042L4.63492 22.9471L3.33333 21.4286L2.03175 19.9101L-1.30158 22.7672L0 24.2857ZM3.33333 21.4286H5.33333V12.8571H3.33333H1.33333V21.4286H3.33333ZM3.33333 12.8571H5.33333C5.33333 9.5204 7.91194 6.2885 12.159 5.20989L11.6667 3.27143L11.1744 1.33297C5.52139 2.76864 1.33333 7.33674 1.33333 12.8571H3.33333ZM11.6667 3.27143H13.6667V2.85714H11.6667H9.66667V3.27143H11.6667ZM11.6667 2.85714H13.6667C13.6667 2.73805 13.7193 2.54839 13.9446 2.35535L12.643 0.836838L11.3414 -0.681676C10.3164 0.196921 9.66667 1.46071 9.66667 2.85714H11.6667ZM12.643 0.836838L13.9446 2.35535C14.1793 2.15414 14.5553 2 15 2V0V-2C13.6766 -2 12.3569 -1.5521 11.3414 -0.681676L12.643 0.836838ZM15 0V2C15.4447 2 15.8207 2.15414 16.0554 2.35535L17.357 0.836838L18.6586 -0.681676C17.6431 -1.5521 16.3234 -2 15 -2V0ZM17.357 0.836838L16.0554 2.35535C16.2807 2.54839 16.3333 2.73805 16.3333 2.85714H18.3333H20.3333C20.3333 1.46071 19.6836 0.196921 18.6586 -0.681676L17.357 0.836838ZM18.3333 2.85714H16.3333V3.27143H18.3333H20.3333V2.85714H18.3333ZM18.3333 3.27143L17.841 5.20989C22.0881 6.2885 24.6667 9.5204 24.6667 12.8571H26.6667H28.6667C28.6667 7.33674 24.4786 2.76864 18.8256 1.33297L18.3333 3.27143ZM26.6667 12.8571H24.6667V21.4286H26.6667H28.6667V12.8571H26.6667ZM26.6667 21.4286L25.3651 22.9471L28.6984 25.8042L30 24.2857L31.3016 22.7672L27.9682 19.9101L26.6667 21.4286ZM18.3333 27.1429H16.3333C16.3333 27.2619 16.2807 27.4516 16.0554 27.6446L17.357 29.1632L18.6586 30.6817C19.6836 29.8031 20.3333 28.5393 20.3333 27.1429H18.3333ZM17.357 29.1632L16.0554 27.6446C15.8207 27.8459 15.4447 28 15 28V30V32C16.3234 32 17.6431 31.5521 18.6586 30.6817L17.357 29.1632ZM15 30V28C14.5553 28 14.1793 27.8459 13.9446 27.6446L12.643 29.1632L11.3414 30.6817C12.3569 31.5521 13.6766 32 15 32V30ZM12.643 29.1632L13.9446 27.6446C13.7193 27.4516 13.6667 27.2619 13.6667 27.1429H11.6667H9.66667C9.66667 28.5393 10.3164 29.8031 11.3414 30.6817L12.643 29.1632Z" fill="#162E3C" mask="url(#path-1-inside-1_52_649)"/>-->
+<!--                </svg>-->
+<!--            </div>-->
+        </div>
+    </header>
+    <hr>
+
+    <div class="content-container">
+        <nav>
+            <!-- Ваше боковое меню -->
+            <div class="sections">
+                <li>
+                    <a href="/" class="list {% if active_page == 'home' %}active{% endif %}">
+                        <img src="{{ url_for('static', filename='images/icon-users.svg') }}" alt="">
+                        <span class="main-list">Главная</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('dashboard') }}"
+                       class="list {% if active_page == 'documents' %}active{% endif %}">
+                        <img src="{{ url_for('static', filename='images/Frame.svg') }}" alt="">
+                        Документы
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('applications') }}"
+                       class="list {% if active_page == 'applications' %}active{% endif %}">
+                        <img src="{{ url_for('static', filename='images/icons.svg') }}" alt="">
+                        Заявки
+                    </a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="list {% if active_page == 'customers' %}active{% endif %}">
+                        <img src="{{ url_for('static', filename='images/icon.svg') }}" alt="">
+                        Клиенты
+                    </a>
+                </li>
+                <li>
+                    <a href="/staff" class="list {% if active_page == 'staff' %}active{% endif %}">
+                        <img src="{{ url_for('static', filename='images/Frame (1).svg') }}" alt="">
+                        Сотрудники
+                    </a>
+
+                </li>
+<!--                <li>-->
+<!--                    <a href="#" class="list">-->
+<!--                        <img src="{{ url_for('static', filename='images/Frame (2).svg') }}" alt="">-->
+<!--                        Транспорт-->
+<!--                    </a>-->
+<!--                </li>-->
+                <li>
+                    <a href="{{ url_for('transport') }}"
+                       class="list {% if active_page == 'transport' %}active{% endif %}">
+                        <img src="{{ url_for('static', filename='images/Frame (2).svg') }}" alt="">
+                        Транспорт
+                    </a>
+                </li>
+            </div>
+
+<!--            <div class="exit">-->
+<!--                <a href="#" class="list">-->
+<!--                    <img src="{{ url_for('static', filename='images/icon-users (2).svg') }}" alt="">-->
+<!--                    Выйти-->
+<!--                </a>-->
+<!--            </div>-->
+        </nav>
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer>
+        <!-- Ваш footer -->
+        <div class="icon-container-footer">
+            <img src="{{ url_for('static', filename='images/Vector.svg') }}" alt="" srcset="">
+            <h1 class="footer_title">© 2026 все права защищены</h1>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Обработка ссылок-заглушек (#)
+        document.querySelectorAll('.list[href="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Эта страница находится в разработке');
+            });
+        });
+    });
+    </script>
+
+ {% block scripts %}{% endblock %}
+</body>
+</html>

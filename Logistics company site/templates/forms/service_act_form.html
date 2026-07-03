@@ -1,0 +1,61 @@
+{% extends "forms/base_form.html" %}
+
+{% block form_fields %}
+    <!-- Номер акта -->
+    <div class="form-group">
+        <label for="number" class="required">Номер акта</label>
+        <input type="text" id="number" name="номер" 
+               value="{{ act.номер if act else '' }}" required>
+    </div>
+
+    <!-- Дата акта -->
+    <div class="form-group">
+        <label for="date" class="required">Дата акта</label>
+        <input type="text" id="date" name="дата" placeholder="ДД.ММ.ГГГГ"
+               value="{{ act.дата if act else '' }}" required>
+    </div>
+
+    <!-- Выбор договора из списка -->
+    <div class="form-group">
+        <label for="contract" class="required">Договор</label>
+        <select id="contract" name="id_договор" required>
+            <option value="">Выберите договор</option>
+            {% for contract in contracts %}
+            <option value="{{ contract.id_договор }}"
+                    {% if act and act.id_договор == contract.id_договор %}selected{% endif %}>
+                {{ contract.номер }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Валидация формы
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.style.borderColor = 'red';
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault();
+                alert('Пожалуйста, заполните все обязательные поля');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

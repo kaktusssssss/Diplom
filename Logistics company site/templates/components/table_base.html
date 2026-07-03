@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="applications-container">
+        <!-- Общие функции над таблицей -->
+        <div class="functions">
+            <div class="functions-content">
+<!--                <div class="filter">-->
+<!--                    <img src="{{ url_for('static', filename='images/applications-img/Vector (4).svg') }}"-->
+<!--                         alt="Фильтрация" title="Фильтрация">-->
+<!--                </div>-->
+<!--                <button class="sort" data-sort="newest">-->
+<!--                    <span class="sort-text">сначала новые</span>-->
+<!--                    <img src="{{ url_for('static', filename='images/applications-img/Frame (3).svg') }}" alt="">-->
+<!--                </button>-->
+<!--                <div class="search">-->
+<!--                    <span class="search-text">Искать {{ search_placeholder }}...</span>-->
+<!--                </div>-->
+                <div class="actions">
+                    <a href="#" class="action-btn" title="Редактировать" id="edit-action">
+                        <img src="{{ url_for('static', filename='images/applications-img/Vector (2).svg') }}"
+                             alt="Редактировать" title="Редактировать">
+                    </a>
+                    <a href="#" class="action-btn delete-btn" title="Удалить" id="delete-action">
+                        <img src="{{ url_for('static', filename='images/applications-img/Vector (3).svg') }}"
+                             alt="Удалить" title="Удалить">
+                    </a>
+                    <a href="#" class="action-btn add-btn" title="Добавить" id="add-action">
+                        <img src="{{ url_for('static', filename='images/applications-img/+.svg') }}"
+                             alt="Добавить" title="Добавить">
+                    </a>
+                </div>
+                <span class="info">{{ info_text }}</span>
+            </div>
+        </div>
+
+        <!-- Блок таблицы (будет переопределяться) -->
+        <div class="applications">
+            {% block table_content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- Добавьте в конец блока content, после таблицы -->
+    {% if pagination and pagination.total_pages > 1 %}
+    <div class="pagination-container">
+        <div class="pagination-info">
+            Показано {{ pagination.data|length }} из {{ pagination.total }} записей
+        </div>
+        <div class="pagination-controls">
+            {% if pagination.has_prev %}
+                <a href="?page=1" class="pagination-btn" title="Первая">««</a>
+                <a href="?page={{ pagination.page - 1 }}" class="pagination-btn" title="Предыдущая">«</a>
+            {% endif %}
+
+            {% for p in range(1, pagination.total_pages + 1) %}
+                {% if p == pagination.page %}
+                    <span class="pagination-current">{{ p }}</span>
+                {% elif p >= pagination.page - 2 and p <= pagination.page + 2 %}
+                    <a href="?page={{ p }}" class="pagination-btn">{{ p }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if pagination.has_next %}
+                <a href="?page={{ pagination.page + 1 }}" class="pagination-btn" title="Следующая">»</a>
+                <a href="?page={{ pagination.total_pages }}" class="pagination-btn" title="Последняя">»»</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Элементы
+    const selectAllCheckbox = document.getElementById('select-all');
+    const itemCheckboxes = document.querySelectorAll('.item-checkbox');
+    const editBtn = document.getElementById('edit-action');
+    const deleteBtn = document.getElementById('delete-action');
+    const addBtn = document.getElementById('add-action');
+
+    // Выделить все / снять выделение
+    if (selectAllCheckbox) {
+        selectAllCheckbox.addEventListener('change', function() {
+            const isChecked = this.checked;
+            itemCheckboxes.forEach(checkbox => {
+                checkbox.checked = isChecked;
+            });
+            updateActionsState();
+        });
+    }
+
+    // Обновить состояние кнопок
+    function updateActionsState() {
+        const selectedCount = document.querySelectorAll('.item-checkbox:checked').length;
+
+        // Редактировать - только 1 элемент
+        if (editBtn) {
+            const canEdit = selectedCount === 1;
+            editBtn.style.opacity = canEdit ? '1' : '0.5';
+            editBtn.style.pointerEvents = canEdit ? 'auto' : 'none';
+            editBtn.title = canEdit ? 'Редактировать' : 'Выберите один элемент';
+        }
+
+        // Удалить - хотя бы 1 элемент
+        if (deleteBtn) {
+            const canDelete = selectedCount > 0;
+            deleteBtn.style.opacity = canDelete ? '1' : '0.5';
+            deleteBtn.style.pointerEvents = canDelete ? 'auto' : 'none';
+            deleteBtn.title = canDelete ? `Удалить (${selectedCount})` : 'Выберите элементы';
+        }
+    }
+
+    // Слушаем изменения чекбоксов
+    itemCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            if (selectAllCheckbox && !this.checked) {
+                selectAllCheckbox.checked = false;
+            }
+            if (selectAllCheckbox) {
+                const allChecked = Array.from(itemCheckboxes).every(cb => cb.checked);
+                selectAllCheckbox.checked = allChecked;
+            }
+            updateActionsState();
+        });
+    });
+
+    // Инициализация
+    updateActionsState();
+});
+</script>
+{% endblock %}

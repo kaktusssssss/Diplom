@@ -1,0 +1,218 @@
+{% extends "forms/base_form.html" %}
+
+{% block form_fields %}
+    <!-- Выбор договора -->
+    <div class="form-group">
+        <label for="contract" class="required">Договор</label>
+        <select id="contract" name="id_договор" required>
+            <option value="">Выберите договор</option>
+            {% for contract in contracts %}
+            <option value="{{ contract.id_договор }}" 
+                    {% if act and act.id_договор == contract.id_договор %}selected{% endif %}>
+                {{ contract.номер }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Дата составления -->
+    <div class="form-group">
+        <label for="date" class="required">Дата составления</label>
+        <input type="text" id="date" name="дата_составления" placeholder="ДД.ММ.ГГГГ"
+               value="{{ act.дата_составления if act else '' }}" required>
+    </div>
+
+    <!-- Описание груза по факту -->
+    <div class="form-group">
+        <label for="cargo_description">Описание груза по факту</label>
+        <textarea id="cargo_description" name="описание_груза_по_факту" rows="3" 
+                  placeholder="Опишите фактическое состояние груза">{{ act.описание_груза_по_факту if act else '' }}</textarea>
+    </div>
+
+    <!-- Сведения -->
+    <div class="form-group">
+        <label for="info">Сведения</label>
+        <textarea id="info" name="сведения" rows="3" 
+                  placeholder="Дополнительные сведения">{{ act.сведения if act else '' }}</textarea>
+    </div>
+
+    <!-- Описание повреждений -->
+    <div class="form-group">
+        <label for="damage_description">Описание повреждений</label>
+        <textarea id="damage_description" name="описание" rows="4" 
+                  placeholder="Опишите характер и степень повреждений">{{ act.описание if act else '' }}</textarea>
+    </div>
+
+    <!-- Причины -->
+    <div class="form-group">
+        <label for="reasons">Причины повреждений</label>
+        <textarea id="reasons" name="причины" rows="3" 
+                  placeholder="Укажите предполагаемые причины">{{ act.причины if act else '' }}</textarea>
+    </div>
+
+    <!-- Акт экспертизы -->
+    <div class="form-group">
+        <label for="expertise" class="required">Акт экспертизы составлен</label>
+        <select id="expertise" name="акт_экспертизы_составлен" required>
+            <option value="">Выберите</option>
+            <option value="да" {% if act and act.акт_экспертизы_составлен == 'да' %}selected{% endif %}>Да</option>
+            <option value="нет" {% if act and act.акт_экспертизы_составлен == 'нет' %}selected{% endif %}>Нет</option>
+        </select>
+    </div>
+
+    <!-- Сумма претензий -->
+    <div class="form-group">
+        <label for="amount">Сумма претензий, ₽</label>
+        <input type="number" id="amount" name="сумма_претензий" step="0.01" 
+               value="{{ "%.2f"|format(act.сумма_претензий) if act and act.сумма_претензий else '' }}">
+    </div>
+
+    <!-- Материалы -->
+    <div class="form-group">
+        <label>Материалы</label>
+        <div id="materials-container">
+            {% if act and act.материалы %}
+                {% for material in act.материалы %}
+                <div class="material-row" data-material-id="{{ material.id_материалы if material.id_материалы else '' }}">
+                    <select name="material_type[]" class="material-type" required>
+                        <option value="">Тип материала</option>
+                        {% for type in material_types %}
+                        <option value="{{ type.id_типы_материалов }}" 
+                                {% if material.id_типы_материалов == type.id_типы_материалов %}selected{% endif %}>
+                            {{ type.наименование }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <input type="text" name="material_name[]" class="material-name" 
+                           placeholder="Наименование материала" value="{{ material.материал }}">
+                    <button type="button" class="remove-material">✖</button>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <button type="button" id="add-material" class="btn-secondary">+ Добавить материал</button>
+    </div>
+
+    <style>
+        .material-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .material-row select, .material-row input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .remove-material {
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        .remove-material:hover {
+            background: #cc0000;
+        }
+        #add-material {
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #FAD240;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            resize: vertical;
+        }
+    </style>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const materialTypes = {{ material_types|tojson|safe }};
+    const container = document.getElementById('materials-container');
+    const addBtn = document.getElementById('add-material');
+    
+    function addMaterialRow(typeId = '', name = '') {
+        const row = document.createElement('div');
+        row.className = 'material-row';
+        
+        const select = document.createElement('select');
+        select.name = 'material_type[]';
+        select.className = 'material-type';
+        select.required = true;
+        
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = 'Тип материала';
+        select.appendChild(defaultOption);
+        
+        materialTypes.forEach(type => {
+            const option = document.createElement('option');
+            option.value = type.id_типы_материалов;
+            option.textContent = type.наименование;
+            if (type.id_типы_материалов == typeId) {
+                option.selected = true;
+            }
+            select.appendChild(option);
+        });
+        
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = 'material_name[]';
+        input.className = 'material-name';
+        input.placeholder = 'Наименование материала';
+        input.value = name;
+        
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'remove-material';
+        removeBtn.textContent = '✖';
+        removeBtn.onclick = function() { row.remove(); };
+        
+        row.appendChild(select);
+        row.appendChild(input);
+        row.appendChild(removeBtn);
+        container.appendChild(row);
+    }
+    
+    addBtn.addEventListener('click', function() {
+        addMaterialRow();
+    });
+    
+    // Валидация формы
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.style.borderColor = 'red';
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('Пожалуйста, заполните все обязательные поля');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "forms/base_form.html" %}
+
+{% block form_fields %}
+    <div class="form-group">
+        <label>ФИО</label>
+        <input type="text" value="{{ consultation.фио }}" readonly disabled class="readonly-field">
+    </div>
+
+    <div class="form-group">
+        <label>Телефон</label>
+        <input type="text" value="{{ consultation.номер_телефона }}" readonly disabled class="readonly-field">
+    </div>
+
+    <div class="form-group">
+        <label for="status" class="required">Статус</label>
+        <select id="status" name="статус" required>
+            <option value="">Выберите статус</option>
+            {% for status in available_statuses %}
+            <option value="{{ status }}" {% if consultation.статус == status %}selected{% endif %}>
+                {{ status }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const statusSelect = document.getElementById('status');
+
+    // Функция для обновления класса селекта
+    function updateStatusSelectClass() {
+        // Удаляем все классы статусов
+        statusSelect.className = 'status-select'; // Сбрасываем к базовому классу
+
+        // Добавляем класс соответствующего статуса (заменяем пробелы на дефисы)
+        const selectedStatus = statusSelect.value;
+        if (selectedStatus) {
+            const statusClass = selectedStatus.replace(/\s+/g, '-');
+            statusSelect.classList.add(`status-${statusClass}`);
+        }
+    }
+
+    // Обновляем класс при загрузке
+    updateStatusSelectClass();
+
+    // Обновляем класс при изменении
+    statusSelect.addEventListener('change', updateStatusSelectClass);
+
+    // Валидация перед отправкой
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        if (!statusSelect.value) {
+            e.preventDefault();
+            alert('Пожалуйста, выберите статус запроса');
+        }
+    });
+});
+</script>
+{% endblock %}

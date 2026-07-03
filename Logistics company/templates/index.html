@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магистраль - Грузоперевозки по России и СНГ</title>
+    <style>
+
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="icon-container">
+                <!-- <svg class="logo-svg" viewBox="0 0 28 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M27.0349 13C27.0349 15.5712 26.2421 18.0846 24.7568 20.2224C23.2716 22.3602 21.1604 24.0265 18.6904 25.0105C16.2204 25.9944 13.5025 26.2518 10.8803 25.7502C8.25821 25.2486 5.84963 24.0105 3.95918 22.1924C2.06873 20.3744 0.781314 18.058 0.259741 15.5362C-0.261834 13.0144 0.00585679 10.4006 1.02896 8.02512C2.05207 5.64969 3.78464 3.61935 6.00757 2.19089C8.23051 0.76244 10.844 0 13.5175 0V6.50001C12.1807 6.50001 10.874 6.88122 9.76252 7.59545C8.65105 8.30968 7.78477 9.3248 7.27321 10.5126C6.76167 11.7003 6.62782 13.0073 6.88861 14.2681C7.14939 15.5289 7.79309 16.6871 8.73833 17.5962C9.68355 18.5053 10.8878 19.1243 12.199 19.3751C13.5099 19.6259 14.8689 19.4972 16.1039 19.0053C17.339 18.5133 18.3945 17.6801 19.1371 16.6112C19.8798 15.5423 20.2762 14.2856 20.2762 13H27.0349Z" fill="#C1D585"/>
+                </svg> -->
+                <img src="{{ url_for('static', filename='images/Vector.svg') }}" alt="Логотип" srcset="">
+                <h1 class="header_title">Магистраль</h1>
+            </div>
+
+            <div class="tagline">Грузоперевозки любых типов <br> по России и СНГ</div>
+
+            <div class="contact-info">
+                <div class="social-icon"><img src="{{ url_for('static', filename='images/Messengers.svg') }}" alt="Мессенджеры"></div>
+                <div class="contact-block">
+                    <div class="contact-text">
+                        <span>info@terralink.info <br>пн-пт 10:00-18:00, сб-вс - выходные</span>
+                    </div>
+                </div>
+
+                <div class="contact-block">
+                    <span class="phone">+7 (999) 999-99-99</span>
+                    <span style="text-decoration: underline; cursor: pointer;">Заказать звонок</span>
+                </div>
+
+                <div class="contact-block">
+                    <button class="callback-btn" onclick="scrollToCostCalculation()">Расчет стоимости</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="divider"></div>
+
+    <main>
+        <div id="description">
+            <div class="des"><img src="{{ url_for('static', filename='images/Frame 9.svg') }}" alt="Преимущества"></div>
+            <div class="request">
+                <div class="image-container">
+                    <img src="{{ url_for('static', filename='images/truck_2 1.png') }}" alt="Грузовик" class="background-image">
+                    <div class="overlay"></div>
+                    <div class="consultation-text">
+                        <div class="consultation-title">Получить консультацию</div>
+                        <div class="consultation-detail-text">Перезвоним и проконсультируем в течении 15 минут</div>
+                    </div>
+                    <div class="form-container">
+                        <form class="consultation-form">
+                            <div class="form-group">
+                                <label for="name">Имя</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <button class="consultation-button" type="submit">Отправить заявку</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="divider"></div>
+        <div class="guarantees">
+            <img src="{{ url_for('static', filename='images/Frame 17.svg') }}" alt="Гарантии" srcset="">
+        </div>
+        <div class="cost-colculation">
+            <div class="title">Расчет стоимости перевозки</div>
+            <div class="form-cost">
+                <form class="colculation-form">
+                    <div class="form-group">
+                        <label for="calc-name">Имя</label>
+                        <input type="text" id="calc-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-phone">Телефон</label>
+                        <input type="tel" id="calc-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="from">Откуда</label>
+                        <input type="text" id="from" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="where">Куда</label>
+                        <input type="text" id="where" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Вес, кг</label>
+                        <input type="number" id="weight" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="volume">Объем, м3</label>
+                        <input type="number" id="volume" required>
+                    </div>
+                    <button class="colculation-button" type="submit">Рассчитать</button>
+                </form>
+            </div>
+        </div>
+        <div class="deliver-way">
+            <img src="{{ url_for('static', filename='images/Frame 31.svg') }}" alt="Способы доставки" srcset="">
+        </div>
+    </main>
+
+    <footer>
+         <div class="icon-container-footer">
+            <img src="{{ url_for('static', filename='images/Vector.svg') }}" alt="Логотип" srcset="">
+            <h1 class="footer_title">© 2026 все права защищены</h1>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('.consultation-form');
+        const YANDEX_SUGGEST_KEY = "{{ yandex_suggest_key }}";
+
+        // Настраиваем автодополнение для полей "Откуда" и "Куда"
+        setupAutocomplete('from', YANDEX_SUGGEST_KEY);
+        setupAutocomplete('where', YANDEX_SUGGEST_KEY);
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const button = form.querySelector('button');
+
+            // Блокируем кнопку на время отправки
+            button.disabled = true;
+            button.textContent = 'Отправка...';
+
+            try {
+                const response = await fetch('/submit_consultation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        phone: phone
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert(result.message);
+                    form.reset();
+                } else {
+                    alert(result.message);
+                }
+
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('Произошла ошибка при отправке формы');
+            } finally {
+                // Разблокируем кнопку
+                button.disabled = false;
+                button.textContent = 'Отправить заявку';
+            }
+        });
+    });
+
+    function setupAutocomplete(inputId, apiKey) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+
+        let timeoutId = null;
+
+        // Создаем контейнер для подсказок
+        const suggestionsContainer = document.createElement('div');
+        suggestionsContainer.className = 'autocomplete-suggestions';
+        input.parentNode.appendChild(suggestionsContainer);
+
+        input.addEventListener('input', function(e) {
+            const query = this.value.trim();
+
+            // Очищаем таймер
+            if (timeoutId) clearTimeout(timeoutId);
+
+            // Скрываем подсказки если запрос слишком короткий
+            if (query.length < 2) {
+                suggestionsContainer.style.display = 'none';
+                return;
+            }
+
+            // Ждем паузу после ввода (300мс)
+            timeoutId = setTimeout(() => {
+                fetchSuggestions(query, suggestionsContainer, input, apiKey);
+            }, 300);
+        });
+
+        // Закрываем подсказки при клике вне
+        document.addEventListener('click', function(e) {
+            if (e.target !== input && !suggestionsContainer.contains(e.target)) {
+                suggestionsContainer.style.display = 'none';
+            }
+        });
+    }
+
+
+    function fetchSuggestions(query, container, input, apiKey) {
+        // Используем Яндекс Геосаджест
+        if (!apiKey) {
+            console.warn('API ключ не задан, подсказки не работают');
+            container.style.display = 'none';
+            return;
+        }
+        const url = `https://suggest-maps.yandex.ru/v1/suggest?apikey=${apiKey}&text=${encodeURIComponent(query)}&lang=ru_RU&types=geo&results=5&kind=locality`;
+
+        fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            if (data.results && data.results.length > 0) {
+                showSuggestions(data.results, container, input);
+            } else {
+                container.style.display = 'none';
+            }
+        })
+        .catch(error => {
+            console.error('Ошибка загрузки подсказок:', error);
+            container.style.display = 'none';
+        });
+    }
+
+    function showSuggestions(suggestions, container, input) {
+        container.innerHTML = '';
+
+        suggestions.forEach(suggestion => {
+            const item = document.createElement('div');
+            item.className = 'autocomplete-item';
+            item.innerHTML = suggestion.title.text;
+
+            item.addEventListener('click', function() {
+                input.value = suggestion.title.text;
+                container.style.display = 'none';
+            });
+
+            container.appendChild(item);
+        });
+
+        container.style.display = 'block';
+    }
+
+    // Функция для прокрутки к форме расчета стоимости
+    function scrollToCostCalculation() {
+        const costCalculation = document.querySelector('.cost-colculation');
+        if (costCalculation) {
+            costCalculation.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    // В файле клиентского сайта
+    document.querySelector('.colculation-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const from = document.getElementById('from').value;
+        const to = document.getElementById('where').value;
+        const weight = parseFloat(document.getElementById('weight').value) || 0;
+        const volume = parseFloat(document.getElementById('volume').value) || 0;
+
+        // Показываем загрузку
+        const button = this.querySelector('button');
+        const originalText = button.textContent;
+        button.textContent = 'Рассчитываем...';
+        button.disabled = true;
+
+        try {
+            const response = await fetch('/api/calculate_cost', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    from: from,
+                    to: to,
+                    weight: weight,
+                    volume: volume
+                })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                showCalculationResult(result);
+            } else {
+                alert(result.error || 'Ошибка расчета');
+            }
+
+        } catch (error) {
+            console.error('Ошибка:', error);
+            alert('Произошла ошибка при расчете');
+        } finally {
+            button.textContent = originalText;
+            button.disabled = false;
+        }
+    });
+
+    function showCalculationResult(data) {
+        const from = capitalizeWords(document.getElementById('from').value);
+        const to = capitalizeWords(document.getElementById('where').value);
+        const weight = document.getElementById('weight').value;
+        const volume = document.getElementById('volume').value;
+
+        const modal = document.createElement('div');
+        modal.className = 'modal-overlay';
+        modal.innerHTML = `
+            <div class="result-modal">
+                <h3>Расчет стоимости перевозки</h3>
+                <div class="result-details">
+                    <p><strong>Маршрут:</strong> ${from} → ${to}</p>
+                    <p><strong>Вес:</strong> ${weight} кг</p>
+                    <p><strong>Объем:</strong> ${volume} м³</p>
+                    <p><strong>Расстояние:</strong> ${data.distance} км</p>
+                    <p><strong>Предварительная стоимость:</strong> ${data.total.toLocaleString()} руб.</p>
+                    <div class="price-breakdown">
+                        <small>${data.breakdown.за_километры} руб. (за расстояние)</small><br>
+                        <small>${data.breakdown.за_вес} руб. (за вес)</small><br>
+                        <small>${data.breakdown.за_объем} руб. (за объем)</small>
+                    </div>
+                </div>
+                <p class="result-note">*Уточните детали у менеджера — подберем оптимальный транспорт и рассчитаем точную стоимость.</p>
+                <div class="modal-buttons">
+                    <button onclick="closeModal()">Закрыть</button>
+                    <button onclick="openConsultationForm()">Получить консультацию</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+
+    // Функция для закрытия модального окна
+    function closeModal() {
+        const modal = document.querySelector('.modal-overlay');
+        if (modal) {
+            modal.remove();
+        }
+    }
+
+    // Функция для форматирования названия (первая буква заглавная, остальные строчные)
+    function capitalizeWords(str) {
+        if (!str) return '';
+        return str.split(' ').map(word => {
+            if (word.length === 0) return '';
+            return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+        }).join(' ');
+    }
+
+    // Функция для открытия формы консультации с заполненными данными
+    function openConsultationForm(name, phone) {
+        // Закрываем текущее модальное окно
+        closeModal();
+
+        // Прокручиваем к форме консультации
+        const consultationForm = document.querySelector('.consultation-form');
+        if (consultationForm) {
+            consultationForm.scrollIntoView({ behavior: 'smooth' });
+
+            // Получаем значения из формы расчета (напрямую из полей ввода)
+            const calculationName = document.getElementById('calc-name').value;
+            const calculationPhone = document.getElementById('calc-phone').value;
+
+            const nameInput = document.querySelector('.consultation-form #name');
+            const phoneInput = document.querySelector('.consultation-form #phone');
+
+            // Заполняем форму консультации данными из формы расчета
+            if (nameInput && calculationName) nameInput.value = calculationName;
+            if (phoneInput && calculationPhone) phoneInput.value = calculationPhone;
+
+            if (nameInput) nameInput.focus();
+        }
+    }
+
+    </script>
+</body>
+</html>

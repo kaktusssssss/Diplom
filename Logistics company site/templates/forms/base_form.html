@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>{{ title }}</h2>
+
+    {% if errors %}
+    <div class="error-messages">
+        <strong>Ошибки:</strong>
+        <ul>
+            {% for error in errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ form_action }}">
+        {% block form_fields %}{% endblock %}
+        
+        <div class="form-actions">
+            <button type="submit">{{ button_text }}</button>
+            <a href="{{ cancel_url }}">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}{% endblock %}

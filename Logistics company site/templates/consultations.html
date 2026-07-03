@@ -1,0 +1,60 @@
+{% extends "components/table_base.html" %}
+
+{% block title %}Запросы на консультацию - TerraLink Docs{% endblock %}
+
+{% block table_content %}
+    {% set columns = [
+        {'key': 'id', 'title': 'Номер'},
+        {'key': 'фио', 'title': 'ФИО'},
+        {'key': 'номер_телефона', 'title': 'Телефон'},
+        {'key': 'статус', 'title': 'Статус'}
+    ] %}
+
+    {% with
+        columns=columns,
+        rows=rows,
+        search_placeholder='запрос',
+        info_text=info_text
+    %}
+        {% include "components/table.html" %}
+    {% endwith %}
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Скрываем ненужные кнопки
+    const deleteBtn = document.getElementById('delete-action');
+    const addBtn = document.getElementById('add-action');
+
+    if (deleteBtn) {
+        deleteBtn.style.display = 'none';
+    }
+
+    if (addBtn) {
+        addBtn.style.display = 'none';
+    }
+
+    // Настройка кнопки редактирования
+    const editBtn = document.getElementById('edit-action');
+    if (editBtn) {
+        editBtn.addEventListener('click', function(e) {
+            const selected = document.querySelector('.item-checkbox:checked');
+            if (!selected) {
+                alert('Выберите запрос для редактирования');
+                return;
+            }
+
+            if (document.querySelectorAll('.item-checkbox:checked').length > 1) {
+                alert('Выберите только один запрос для редактирования');
+                return;
+            }
+
+            e.preventDefault();
+            window.location.href = `/consultations/edit/${selected.value}`;
+        });
+    }
+});
+</script>
+{% endblock %}

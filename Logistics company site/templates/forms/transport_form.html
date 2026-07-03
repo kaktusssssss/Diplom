@@ -1,0 +1,39 @@
+{% extends "forms/base_form.html" %}
+
+{% block form_fields %}
+    <div class="form-group">
+        <label for="name" class="required">Наименование типа транспорта</label>
+        <input type="text" id="name" name="наименование" 
+               value="{{ transport.наименование if transport else '' }}" 
+               placeholder="Например: Фура 20т, Рефрижератор, Газель и т.д."
+               required>
+        <div class="hint">Введите наименование типа транспортного средства</div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const nameField = document.getElementById('name');
+            if (!nameField.value.trim()) {
+                e.preventDefault();
+                alert('Пожалуйста, введите наименование типа транспорта');
+                nameField.style.borderColor = 'red';
+            }
+        });
+    }
+});
+</script>
+
+<style>
+.hint {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+</style>
+{% endblock %}

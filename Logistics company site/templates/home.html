@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+        <!-- Подключаем оба шрифта -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script src="{{ url_for('static', filename='js/router.js') }}"></script>
+</head>
+<style>
+
+</style>
+<body>
+    {% extends "base.html" %}
+
+    {% block title %}Главная - TerraLink Docs{% endblock %}
+
+    {% block content %}
+    <div class="main-content">
+        <div class="customers">
+            <div class="block-item block-heading" role="heading" aria-level="3">
+                <img src="{{ url_for('static', filename='images/icon.svg') }}" alt="">
+                Клиенты
+            </div>
+<!--            <div class="block-item">Профили клиентов</div>-->
+            <div class="block-item">
+                <a href="/contracts" class="block-link">Договоры</a>
+            </div>
+            <div class="block-item">
+                <a href="/checks" class="block-link">Платежи и чеки</a>
+            </div>
+            <div class="block-item">
+                <a href="/acts" class="block-link">Акты</a>
+            </div>
+            <div class="block-item">
+                <a href="/transport-change" class="block-link">Заявления</a>
+            </div>
+            <div class="block-item">
+                <a href="/applications" class="block-link">Заявки</a>
+            </div>
+            <div class="block-item">
+                <a href="/consultations" class="block-link">Заявки на консультацию</a>
+            </div>
+        </div>
+        <div class="documents">
+            <div class="block-item block-heading" role="heading" aria-level="3">
+                <img src="{{ url_for('static', filename='images/Frame.svg') }}" alt="">
+                Документы
+            </div>
+            <div class="block-item">
+                <a href="/dashboard" class="block-link">Аналитика</a>
+            </div>
+<!--            <div class="block-item">Внутренние документы</div>-->
+        </div>
+        <div class="transport">
+            <div class="block-item block-heading" role="heading" aria-level="3">
+                <img src="{{ url_for('static', filename='images/Frame (2).svg') }}" alt="">
+                Транспорт
+            </div>
+<!--            <div class="block-item">Парк транспортных средств</div>-->
+<!--            <div class="block-item">Назначения на рельсы</div>-->
+<!--            <div class="block-item">Мониторинг</div>-->
+            <div class="block-item">
+                <a href="/transport" class="block-link">Справочник</a>
+            </div>
+        </div>
+        <div class="staff">
+            <div class="block-item block-heading" role="heading" aria-level="3">
+                <img src="{{ url_for('static', filename='images/Frame (1).svg') }}" alt="">
+                Сотрудники
+            </div>
+            <div class="block-item">
+                <a href="/staff" class="block-link">Список сотрудников</a>
+            </div>
+            <div class="block-item">
+                <a href="/positions" class="block-link">Должности</a>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+</body>
+</html>

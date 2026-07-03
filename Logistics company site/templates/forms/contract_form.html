@@ -1,0 +1,195 @@
+{% extends "forms/base_form.html" %}
+{% block styles %}
+{{ super() }}
+<style>
+
+/* Убираем желтую линию только в этой форме */
+form hr {
+    display: none;
+}
+</style>
+{% endblock %}
+
+{% block form_fields %}
+
+    {% if not contract %}
+        <!-- Для добавления нового договора -->
+        <div class="form-group">
+            <label for="fio" class="required">ФИО клиента</label>
+            <input type="text" id="fio" name="фио" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone" class="required">Телефон клиента</label>
+            <input type="text" id="phone" name="номер_телефона" required>
+        </div>
+
+        <div class="form-group">
+            <label for="number" class="required">Номер договора</label>
+            <input type="text" id="number" name="номер" required>
+        </div>
+
+        <div class="form-group">
+            <label for="date" class="required">Дата договора</label>
+            <input type="text" id="date" name="дата" placeholder="ДД.ММ.ГГГГ" required>
+        </div>
+    {% else %}
+        <!-- Для редактирования: скрытые поля с неизменяемыми данными -->
+        <input type="hidden" name="номер" value="{{ contract.номер }}">
+        <input type="hidden" name="дата" value="{{ contract.дата }}">
+
+        <div class="form-group">
+            <label class="required">Номер договора</label>
+            <input type="text" value="{{ contract.номер }}" readonly disabled class="readonly-field">
+        </div>
+
+        <div class="form-group">
+            <label class="required">Дата договора</label>
+            <input type="text" value="{{ contract.дата }}" readonly disabled class="readonly-field">
+        </div>
+
+        <!-- Клиент (только для просмотра) -->
+        <div class="form-group">
+            <label class="required">Клиент</label>
+            <input type="text" value="{{ contract.клиент }}" readonly disabled class="readonly-field">
+        </div>
+    {% endif %}
+
+    <!-- Дата подписания -->
+    <div class="form-group">
+        <label for="sign_date" class="required">Дата подписания</label>
+        <input type="text" id="sign_date" name="дата_подписания" placeholder="ДД.ММ.ГГГГ"
+               value="{{ contract.дата_подписания if contract else '' }}" required>
+    </div>
+
+    <!-- Срок действия (п.8.1) -->
+    <div class="form-group">
+        <label for="valid_until" class="required">Срок действия до</label>
+        <input type="text" id="valid_until" name="пункт_8_1" placeholder="ДД.ММ.ГГГГ"
+               value="{{ contract.пункт_8_1 if contract else '' }}" required>
+    </div>
+
+    <hr style="margin: 20px 0;">
+
+    <h3>Пункт 2. Сроки уведомлений</h3>
+    
+    <div class="form-group">
+        <label for="p_2_1_10">п.2.1.10 - Срок предоставления Акта (дней)</label>
+        <input type="number" id="p_2_1_10" name="пункт_2_1_10" 
+               value="{{ contract.пункт_2_1_10 if contract else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="p_2_1_11">п.2.1.11 - Срок уведомления об изменении тарифов (дней)</label>
+        <input type="number" id="p_2_1_11" name="пункт_2_1_11" 
+               value="{{ contract.пункт_2_1_11 if contract else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="p_2_5_2">п.2.5.2 - Срок уведомления о расторжении (дней)</label>
+        <input type="number" id="p_2_5_2" name="пункт_2_5_2" 
+               value="{{ contract.пункт_2_5_2 if contract else '' }}" required>
+    </div>
+
+    <hr style="margin: 20px 0;">
+
+    <h3>Пункт 3. Заявки и авансы</h3>
+
+    <div class="form-group">
+        <label for="p_3_2">п.3.2 - Срок подачи заявки (дней)</label>
+        <input type="number" id="p_3_2" name="пункт_3_2" 
+               value="{{ contract.пункт_3_2 if contract else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="p_3_4">п.3.4 - Аванс (% от стоимости)</label>
+        <input type="number" id="p_3_4" name="пункт_3_4" step="0.01" 
+               value="{{ contract.пункт_3_4 if contract else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="p_3_5">п.3.5 - Срок отказа от отправки (дней)</label>
+        <input type="number" id="p_3_5" name="пункт_3_5" 
+               value="{{ contract.пункт_3_5 if contract else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="p_3_9">п.3.9 - Срок подписания Акта (дней)</label>
+        <input type="number" id="p_3_9" name="пункт_3_9" 
+               value="{{ contract.пункт_3_9 if contract else '' }}" required>
+    </div>
+
+    <hr style="margin: 20px 0;">
+
+    <h3>Пункт 4. Оплата</h3>
+
+    <div class="form-group">
+        <label for="p_4_2">п.4.2 - Срок предоплаты (дней)</label>
+        <input type="number" id="p_4_2" name="пункт_4_2" 
+               value="{{ contract.пункт_4_2 if contract else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="p_4_4">п.4.4 - Срок возврата переплаты (дней)</label>
+        <input type="number" id="p_4_4" name="пункт_4_4" 
+               value="{{ contract.пункт_4_4 if contract else '' }}" required>
+    </div>
+
+    <hr style="margin: 20px 0;">
+
+    <h3>Пункт 5. Ответственность</h3>
+
+    <div class="form-group">
+        <label for="p_5_3_penya">п.5.3 - Пеня за просрочку (%)</label>
+        <input type="number" id="p_5_3_penya" name="пункт_5_3_пеня" step="0.01" 
+               value="{{ contract.пункт_5_3_пеня if contract else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="p_5_3_max">п.5.3 - Максимум пеней (% от стоимости)</label>
+        <input type="number" id="p_5_3_max" name="пункт_5_3_не_более" step="0.01" 
+               value="{{ contract.пункт_5_3_не_более if contract else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="p_5_4_penya">п.5.4 - Пеня за просрочку платежа (%)</label>
+        <input type="number" id="p_5_4_penya" name="пункт_5_4_пеня" step="0.01" 
+               value="{{ contract.пункт_5_4_пеня if contract else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="p_5_4_max">п.5.4 - Максимум пеней (% от просроченного платежа)</label>
+        <input type="number" id="p_5_4_max" name="пункт_5_4_не_более" step="0.01" 
+               value="{{ contract.пункт_5_4_не_более if contract else '' }}" required>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Валидация формы
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.style.borderColor = 'red';
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('Пожалуйста, заполните все обязательные поля');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

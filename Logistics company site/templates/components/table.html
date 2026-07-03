@@ -1,0 +1,46 @@
+<table class="data-table">
+    <thead>
+        <tr>
+            <th width="40">
+                <input type="checkbox" id="select-all" title="Выбрать все"> <!-- чекбоксы -->
+            </th>
+            {% for column in columns %}
+                <th>{{ column.title if column is mapping else column }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in rows %}
+            <tr>
+                <!-- Чекбокс для строки -->
+                <td>
+                    <input type="checkbox"
+                           name="staff_ids"
+                           value="{{ row.id if row is mapping else row[0] }}"
+                           class="item-checkbox">
+                </td>
+
+                <!-- Данные строки -->
+               {% if row is mapping %}  <!-- Если строка - словарь -->
+                    {% for column in columns %}
+                        {% if column.type == 'actions' %}
+                            <td class="actions-cell">
+                                <a href="/applications/{{ row.id }}/details" class="action-icon" title="Детали">
+                                    📄
+                                </a>
+                            </td>
+                        {% else %}
+                            {% set column_key = column.key if column is mapping else column %}
+                            <td>{{ row[column_key]|default('—', true) }}</td>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}  <!--Если строка - список -->
+                    {% for cell in row %}
+                        <td>{{ cell|safe }}</td>
+                    {% endfor %}
+                {% endif %}
+
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

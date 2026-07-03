@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}Акт о повреждении груза №{{ act.id }} - TerraLink Docs{% endblock %}
+
+{% block styles %}
+{{ super() }}
+<style>
+.damage-act-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #F1F1F1;
+    border-radius: 8px;
+}
+
+.damage-act-header {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.damage-act-header h1 {
+    color: #162E3C;
+    font-size: 24px;
+    margin: 0;
+}
+
+.damage-act-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #162E3C;
+    color: white;
+    border: none;
+}
+
+.btn-secondary {
+    background: #f5f5f5;
+    color: #162E3C;
+    border: 1px solid #ddd;
+}
+
+.btn-primary:hover {
+    background: #49616E;
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+.damage-act-section {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.damage-act-section h2 {
+    color: #162E3C;
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #FAD240;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-weight: bold;
+    color: #162E3C;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 16px;
+    color: #333;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.materials-list {
+    margin-top: 10px;
+}
+
+.material-item {
+    background: #f9f9f9;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border-left: 3px solid #FAD240;
+}
+
+.material-type {
+    font-weight: bold;
+    color: #162E3C;
+}
+
+.material-name {
+    color: #333;
+    margin-left: 10px;
+}
+
+.expertise-yes {
+    color: green;
+    font-weight: bold;
+}
+
+.expertise-no {
+    color: red;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="damage-act-container">
+    <div class="damage-act-header">
+        <h1>Акт о повреждении груза №{{ act.id }}</h1>
+        <div class="damage-act-actions">
+            <a href="/acts/damage/edit/{{ act.id }}" class="btn-primary">Редактировать</a>
+            <a href="/acts" class="btn-secondary">← Назад к списку</a>
+        </div>
+    </div>
+    
+    <!-- Основная информация -->
+    <div class="damage-act-section">
+        <h2>Основная информация</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">Договор</span>
+                <span class="info-value">{{ act.договор_номер }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Дата составления</span>
+                <span class="info-value">{{ act.дата_составления }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Сумма претензий</span>
+                <span class="info-value">{{ act.сумма_претензий }} ₽</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Акт экспертизы</span>
+                <span class="info-value {% if act.акт_экспертизы_составлен == 'да' %}expertise-yes{% else %}expertise-no{% endif %}">
+                    {{ act.акт_экспертизы_составлен|upper }}
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Описание груза по факту -->
+    <div class="damage-act-section">
+        <h2>Описание груза по факту</h2>
+        <div class="info-item full-width">
+            <span class="info-value">{{ act.описание_груза_по_факту or '—' }}</span>
+        </div>
+    </div>
+    
+    <!-- Сведения -->
+    <div class="damage-act-section">
+        <h2>Сведения</h2>
+        <div class="info-item full-width">
+            <span class="info-value">{{ act.сведения or '—' }}</span>
+        </div>
+    </div>
+    
+    <!-- Описание повреждений -->
+    <div class="damage-act-section">
+        <h2>Описание повреждений</h2>
+        <div class="info-item full-width">
+            <span class="info-value">{{ act.описание or '—' }}</span>
+        </div>
+    </div>
+    
+    <!-- Причины -->
+    <div class="damage-act-section">
+        <h2>Причины повреждений</h2>
+        <div class="info-item full-width">
+            <span class="info-value">{{ act.причины or '—' }}</span>
+        </div>
+    </div>
+    
+    <!-- Материалы -->
+    {% if act.материалы %}
+    <div class="damage-act-section">
+        <h2>Материалы</h2>
+        <div class="materials-list">
+            {% for material in act.материалы %}
+            <div class="material-item">
+                <span class="material-type">{{ material.тип_материала }}:</span>
+                <span class="material-name">{{ material.материал }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "components/table_base.html" %}
+
+{% block title %}Транспортные средства - TerraLink Docs{% endblock %}
+
+{% block table_content %}
+    {% set columns = [
+        {'key': 'id', 'title': 'Номер'},
+        {'key': 'наименование', 'title': 'Тип транспортного средства'}
+    ] %}
+
+    {% with
+        columns=columns,
+        rows=rows,
+        search_placeholder='транспорт',
+        info_text='Всего типов: ' ~ vehicles|length
+    %}
+        {% include "components/table.html" %}
+    {% endwith %}
+
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Настройка кнопки добавления
+    const addBtn = document.getElementById('add-action');
+    if (addBtn) {
+        addBtn.href = '/transport/add';
+        addBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = '/transport/add';
+        });
+    }
+
+    // Настройка кнопки редактирования
+    const editBtn = document.getElementById('edit-action');
+    if (editBtn) {
+        editBtn.addEventListener('click', function(e) {
+            const selected = document.querySelector('.item-checkbox:checked');
+            if (selected) {
+                e.preventDefault();
+                window.location.href = `/transport/edit/${selected.value}`;
+            } else {
+                alert('Выберите тип транспорта для редактирования');
+            }
+        });
+    }
+
+    // Настройка кнопки удаления
+    const deleteBtn = document.getElementById('delete-action');
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', function(e) {
+            const selected = document.querySelectorAll('.item-checkbox:checked');
+            if (selected.length === 0) {
+                e.preventDefault();
+                alert('Выберите типы транспорта для удаления');
+                return;
+            }
+            if (confirm(`Удалить выбранные типы (${selected.length})?`)) {
+                document.getElementById('delete-form').submit();
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

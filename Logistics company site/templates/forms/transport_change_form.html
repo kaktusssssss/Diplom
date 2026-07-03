@@ -1,0 +1,181 @@
+{% extends "forms/base_form.html" %}
+
+{% block form_fields %}
+    {% if request %}
+        <input type="hidden" name="request_id" value="{{ request.id }}">
+    {% endif %}
+
+    <div class="form-group">
+        <label for="contract" class="required">Номер договора</label>
+        <input type="text" id="contract" name="номер_договора" 
+               value="{{ request.номер_договора if request else '' }}" 
+               placeholder="Введите номер договора" required>
+        <input type="hidden" name="id_договор" id="id_договор">
+        <div class="hint">Введите номер договора, по которому оформляется заявление</div>
+    </div>
+
+    <div class="form-group">
+        <label for="application" class="required">Заявка на грузоперевозку</label>
+        <input type="text" id="application" name="номер_заявки"
+               value="{{ request.номер_заявки if request and request.номер_заявки else '' }}"
+               placeholder="Введите номер заявки" required>
+        <div class="hint">Укажите номер заявки, к которой относится данное заявление</div>
+    </div>
+
+    <div class="form-group">
+        <label for="transport" >Новый вид транспорта</label>
+        <select id="transport" name="id_транспорта">
+            <option value="">Выберите тип транспорта</option>
+            {% for transport in transport_types %}
+            <option value="{{ transport.id }}" 
+                    {% if request and request.id_транспорта == transport.id %}selected{% endif %}>
+                {{ transport.наименование }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="change_receiver" class="required">Требуется изменение грузополучателя</label>
+        <select id="change_receiver" name="требуется_изменение_грузополучателя" required>
+            <option value="false" {% if request and not request.требуется_изменение_грузополучателя %}selected{% endif %}>Нет</option>
+            <option value="true" {% if request and request.требуется_изменение_грузополучателя %}selected{% endif %}>Да</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="change_address" class="required">Требуется изменение адреса пункта получения</label>
+        <select id="change_address" name="требуется_изменение_адреса" required>
+            <option value="false" {% if request and not request.требуется_изменение_адреса %}selected{% endif %}>Нет</option>
+            <option value="true" {% if request and request.требуется_изменение_адреса %}selected{% endif %}>Да</option>
+        </select>
+    </div>
+
+    <!-- Блок для нового адреса пункта получения -->
+    <div id="new-address-block" style="display: none;">
+        <h4>Новый адрес пункта получения</h4>
+
+        <div class="form-group">
+            <label for="region_receiver">Регион</label>
+            <input type="text" id="region_receiver" name="регион_получения"
+                   value="{{ request.регион_получения if request else '' }}" placeholder="Регион/область">
+        </div>
+
+        <div class="form-group">
+            <label for="settlement_receiver">Населенный пункт</label>
+            <input type="text" id="settlement_receiver" name="населенный_пункт_получения"
+                   value="{{ request.населенный_пункт_получения if request else '' }}" placeholder="Город/село">
+        </div>
+
+        <div class="form-group">
+            <label for="street_receiver">Улица</label>
+            <input type="text" id="street_receiver" name="улица_получения"
+                   value="{{ request.улица_получения if request else '' }}" placeholder="Улица">
+        </div>
+
+        <div class="form-group">
+            <label for="address_detail_receiver">Уточнение адреса</label>
+            <input type="text" id="address_detail_receiver" name="уточнение_адреса_получения"
+                   value="{{ request.уточнение_адреса_получения if request else '' }}" placeholder="Дом, квартира, офис">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="delivery" class="required">Заказать доставку</label>
+        <select id="delivery" name="заказать_доставку" required>
+            <option value="false" {% if request and not request.заказать_доставку %}selected{% endif %}>Нет</option>
+            <option value="true" {% if request and request.заказать_доставку %}selected{% endif %}>Да</option>
+        </select>
+    </div>
+
+    <!-- Блок для адреса доставки (если заказана доставка) -->
+    <div id="delivery-address-block" style="display: none;">
+        <h4>Адрес доставки</h4>
+
+        <div class="form-group">
+            <label for="region_delivery">Регион</label>
+            <input type="text" id="region_delivery" name="регион_доставки"
+                   value="{{ request.регион_доставки if request else '' }}" placeholder="Регион/область">
+        </div>
+
+        <div class="form-group">
+            <label for="settlement_delivery">Населенный пункт</label>
+            <input type="text" id="settlement_delivery" name="населенный_пункт_доставки"
+                   value="{{ request.населенный_пункт_доставки if request else '' }}" placeholder="Город/село">
+        </div>
+
+        <div class="form-group">
+            <label for="street_delivery">Улица</label>
+            <input type="text" id="street_delivery" name="улица_доставки"
+                   value="{{ request.улица_доставки if request else '' }}" placeholder="Улица">
+        </div>
+
+        <div class="form-group">
+            <label for="address_detail_delivery">Уточнение адреса</label>
+            <input type="text" id="address_detail_delivery" name="уточнение_адреса_доставки"
+                   value="{{ request.уточнение_адреса_доставки if request else '' }}" placeholder="Дом, квартира, офис">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="date" class="required">Дата заявления</label>
+        <input type="text" id="date" name="дата" placeholder="ДД.ММ.ГГГГ"
+               value="{{ request.дата if request else '' }}" required>
+    </div>
+
+    <input type="hidden" name="id_улица_доставки" id="id_улица_доставки">
+    <input type="hidden" name="id_улица_получения" id="id_улица_получения">
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const changeAddress = document.getElementById('change_address');
+    const delivery = document.getElementById('delivery');
+    const newAddressBlock = document.getElementById('new-address-block');
+    const deliveryAddressBlock = document.getElementById('delivery-address-block');
+
+    function toggleBlocks() {
+        // Показываем/скрываем блок нового адреса пункта получения
+        if (changeAddress.value === 'true') {
+            newAddressBlock.style.display = 'block';
+        } else {
+            newAddressBlock.style.display = 'none';
+        }
+
+        // Показываем/скрываем блок адреса доставки
+        if (delivery.value === 'true') {
+            deliveryAddressBlock.style.display = 'block';
+        } else {
+            deliveryAddressBlock.style.display = 'none';
+        }
+    }
+
+    changeAddress.addEventListener('change', toggleBlocks);
+    delivery.addEventListener('change', toggleBlocks);
+    toggleBlocks();
+    
+    // Валидация формы
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const requiredFields = form.querySelectorAll('[required]');
+        let isValid = true;
+        
+        requiredFields.forEach(field => {
+            if (!field.value.trim()) {
+                isValid = false;
+                field.style.borderColor = 'red';
+            } else {
+                field.style.borderColor = '#ddd';
+            }
+        });
+        
+        if (!isValid) {
+            e.preventDefault();
+            alert('Пожалуйста, заполните все обязательные поля');
+        }
+    });
+});
+</script>
+{% endblock %}

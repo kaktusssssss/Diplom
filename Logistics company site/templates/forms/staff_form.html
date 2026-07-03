@@ -1,0 +1,173 @@
+{% extends "forms/base_form.html" %}
+
+{% block form_fields %}
+    <!-- ФИО -->
+    <div class="form-group">
+        <label for="fio" class="required">ФИО</label>
+        <input type="text" id="fio" name="фио" 
+               value="{{ employee.фио if employee else '' }}" required>
+    </div>
+
+    <!-- Телефон -->
+    <div class="form-group">
+        <label for="phone" class="required">Телефон</label>
+        <input type="text" id="phone" name="номер_телефона" 
+               value="{{ employee.номер_телефона if employee else '' }}" required>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+        <label for="email" class="required">Email</label>
+        <input type="email" id="email" name="email"
+               value="{{ employee.email if employee else '' }}" required>
+    </div>
+
+    <!-- Паспортные данные -->
+    <div class="form-group">
+        <label for="passport" class="required">Паспорт (серия номер)</label>
+        <input type="text" id="passport" name="паспорт_серия_номер"
+               value="{{ employee.паспорт_серия_номер if employee else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="passport_date" class="required">Дата выдачи паспорта</label>
+        <input type="text" id="passport_date" name="паспорт_дата"
+               value="{{ employee.паспорт_дата if employee else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="passport_issued" class="required">Кем выдан</label>
+        <input type="text" id="passport_issued" name="паспорт_кем"
+               value="{{ employee.паспорт_кем if employee else '' }}" required>
+    </div>
+
+    <!-- Отдел -->
+    <div class="form-group">
+        <label for="department" class="required">Отдел</label>
+        <select id="department" name="id_отдел" required>
+            <option value="">Выберите отдел</option>
+            {% for department in departments %}
+            <option value="{{ department.id_отдел }}"
+                    {% if employee and department.id_отдел == employee.отдел_id %}selected{% endif %}>
+                {{ department.наименование }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Должность -->
+    <div class="form-group">
+        <label for="position" class="required">Должность</label>
+        <select id="position" name="id_должности" required>
+            <option value="">Выберите должность</option>
+            {% if positions %}
+                {% for position in positions %}
+                <option value="{{ position.id_должности }}"
+                        {% if employee and position.id_должности == employee.id_должности %}selected{% endif %}>
+                    {{ position.наименование }}
+                </option>
+                {% endfor %}
+            {% endif %}
+        </select>
+    </div>
+
+    <!-- Скрытое поле для передачи employee.id в JavaScript -->
+    {% if employee %}
+    <input type="hidden" id="current-position-id" value="{{ employee.id_должности }}">
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const departmentSelect = document.getElementById('department');
+    const positionSelect = document.getElementById('position');
+    const currentPositionId = document.getElementById('current-position-id')?.value;
+
+    console.log('departmentSelect:', departmentSelect); // Должен быть HTML элемент
+    console.log('positionSelect:', positionSelect);     // Должен быть HTML элемент
+    console.log('currentPositionId:', currentPositionId);
+
+    // Проверяем, нашли ли мы элементы
+    if (!departmentSelect) {
+        console.error('Элемент department не найден!');
+        return;
+    }
+
+    if (!positionSelect) {
+        console.error('Элемент position не найден!');
+        return;
+    }
+
+    // Функция загрузки должностей
+    function loadPositions(departmentId) {
+        console.log('Загрузка должностей для отдела:', departmentId);
+
+        positionSelect.innerHTML = '<option value="">Загрузка...</option>';
+        positionSelect.disabled = true;
+
+        if (!departmentId) {
+            positionSelect.innerHTML = '<option value="">Сначала выберите отдел</option>';
+            positionSelect.disabled = false;
+            return;
+        }
+
+        fetch(`/api/departments/${departmentId}/positions`)
+            .then(response => {
+                console.log('Статус ответа:', response.status);
+                if (!response.ok) {
+                    throw new Error('Ошибка сети');
+                }
+                return response.json();
+            })
+            .then(positions => {
+                console.log('Получены должности:', positions);
+
+                positionSelect.innerHTML = '<option value="">Выберите должность</option>';
+
+                if (positions.length === 0) {
+                    positionSelect.innerHTML = '<option value="">Нет должностей в этом отделе</option>';
+                } else {
+                    positions.forEach(pos => {
+                        const option = document.createElement('option');
+                        option.value = pos.id;
+                        option.textContent = pos.name;
+
+                        if (currentPositionId && pos.id == currentPositionId) {
+                            option.selected = true;
+                        }
+
+                        positionSelect.appendChild(option);
+                    });
+                }
+
+                positionSelect.disabled = false;
+            })
+            .catch(error => {
+                console.error('Ошибка fetch:', error);
+                positionSelect.innerHTML = '<option value="">Ошибка загрузки</option>';
+                positionSelect.disabled = false;
+            });
+    }
+
+    // При изменении отдела загружаем должности
+    departmentSelect.addEventListener('change', function(event) {
+        console.log('Событие change сработало! Значение:', this.value);
+        loadPositions(this.value);
+    });
+
+    // Также добавим обработчик на клик для проверки
+    departmentSelect.addEventListener('click', function() {
+        console.log('Клик по отделу, текущее значение:', this.value);
+    });
+
+    // Если это режим редактирования и отдел уже выбран, загружаем должности
+    if (departmentSelect.value) {
+        console.log('Отдел уже выбран при загрузке:', departmentSelect.value);
+        loadPositions(departmentSelect.value);
+    } else {
+        positionSelect.innerHTML = '<option value="">Сначала выберите отдел</option>';
+    }
+});
+</script>
+{% endblock %}

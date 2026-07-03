@@ -1,0 +1,81 @@
+{% extends "components/table_base.html" %}
+
+{% block title %}Договоры - TerraLink Docs{% endblock %}
+
+{% block table_content %}
+    {% set columns = [
+        {'key': 'id', 'title': 'Номер'},
+        {'key': 'номер', 'title': 'Номер договора'},
+        {'key': 'дата', 'title': 'Дата'},
+        {'key': 'клиент', 'title': 'Клиент'}
+    ] %}
+
+    {% with
+        columns=columns,
+        rows=rows,
+        search_placeholder='договор',
+        info_text='Всего: ' ~ rows|length
+    %}
+        {% include "components/table.html" %}
+    {% endwith %}
+
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Настройка кнопки добавления
+    const addBtn = document.getElementById('add-action');
+    if (addBtn) {
+        addBtn.href = '/contracts/add';
+        addBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = '/contracts/add';
+        });
+    }
+
+    // Скрываем удаление для чеков
+    const deleteBtn = document.getElementById('delete-action');
+    if (deleteBtn) {
+        deleteBtn.style.display = 'none';
+    }
+
+    // Настройка кнопки редактирования
+    const editBtn = document.getElementById('edit-action');
+    if (editBtn) {
+        editBtn.addEventListener('click', function(e) {
+            const selected = document.querySelector('.item-checkbox:checked');
+            if (selected) {
+                e.preventDefault();
+                window.location.href = `/contracts/edit/${selected.value}`;
+            } else {
+                alert('Выберите чек для редактирования');
+            }
+        });
+    }
+
+    const table = document.querySelector('.data-table');
+    if (table) {
+        table.addEventListener('click', function(e) {
+            // Проверяем, кликнули ли по чекбоксу или по элементу внутри чекбокса
+            if (e.target.type === 'checkbox' || e.target.closest('.item-checkbox')) {
+                console.log('Клик по чекбоксу — игнорируем');
+                return;
+            }
+
+            // Находим строку
+            const row = e.target.closest('tr');
+            if (!row) return;
+
+            // Находим чекбокс в этой строке и берем его значение
+            const checkbox = row.querySelector('.item-checkbox');
+            if (checkbox && checkbox.value) {
+                const contractId = checkbox.value;
+                window.location.href = `/contracts/${contractId}/detail`;
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,586 @@
+{% extends "forms/base_form.html" %}
+
+{% block styles %}
+{{ super() }}
+<style>
+.goods-item {
+    background: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    position: relative;
+}
+
+.goods-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.goods-header h4 {
+    margin: 0;
+    color: #162E3C;
+}
+
+.remove-goods {
+    background: #ffebee;
+    color: #c62828;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.remove-goods:hover {
+    background: #ffcdd2;
+}
+
+.add-goods-btn {
+    background: #FAD240;
+    color: #162E3C;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.add-goods-btn:hover {
+    background: #e6c12e;
+}
+
+.goods-collapse {
+    display: block;
+}
+
+.goods-collapse.collapsed {
+    display: none;
+}
+
+.transport-item {
+    background: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    position: relative;
+}
+
+.transport-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.transport-header h4 {
+    margin: 0;
+    color: #162E3C;
+}
+
+.remove-transport {
+    background: #ffebee;
+    color: #c62828;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.remove-transport:hover {
+    background: #ffcdd2;
+}
+
+.add-transport-btn {
+    background: #FAD240;
+    color: #162E3C;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.add-transport-btn:hover {
+    background: #e6c12e;
+}
+
+.transport-collapse {
+    display: block;
+}
+
+.transport-collapse.collapsed {
+    display: none;
+}
+</style>
+{% endblock %}
+
+{% block form_fields %}
+    {% if application %}
+        <input type="hidden" name="application_id" value="{{ application.id }}">
+    {% endif %}
+
+    <!-- Основная информация -->
+    <h3>Основная информация</h3>
+
+    <div class="form-group">
+        <label for="fio" class="required">ФИО клиента</label>
+        <input type="text" id="fio" name="фио" value="{{ application.клиент if application else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="phone" class="required">Телефон</label>
+        <input type="text" id="phone" name="номер_телефона" value="{{ application.номер_телефона if application else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="contract" class="required">Номер договора</label>
+        <input type="text" id="contract" name="договор" value="{{ application.договор if application else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="date" class="required">Дата подписания</label>
+        <input type="text" id="date" name="дата" placeholder="ДД.ММ.ГГГГ" value="{{ application.дата_подписания if application else '' }}" required>
+    </div>
+
+    <!-- Грузы (динамический список) -->
+    <h3>📦 Грузы</h3>
+    <div id="goods-container">
+        {% if goods %}
+            {% for item in goods %}
+            <div class="goods-item" data-index="{{ loop.index0 }}">
+                <div class="goods-header" onclick="toggleGoods(this)">
+                    <h4>Груз {{ loop.index }}</h4>
+                    <button type="button" class="remove-goods" onclick="removeGoods(this)">✖ Удалить</button>
+                </div>
+                <div class="goods-collapse">
+                    <div class="form-group">
+                        <label>Наименование груза</label>
+                        <input type="text" name="goods_name[]" value="{{ item.наименование_груза or '' }}" class="goods-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Характеристики</label>
+                        <input type="text" name="goods_characteristics[]" value="{{ item.характеристики_груза or '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Единица измерения</label>
+                        <input type="text" name="goods_unit[]" value="{{ item.единица_измерения or '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Особые свойства</label>
+                        <input type="text" name="goods_properties[]" value="{{ item.особые_свойства or '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Цена за единицу (₽)</label>
+                        <input type="number" name="goods_price[]" step="0.01" value="{{ item.цена_за_единицу or '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Количество</label>
+                        <input type="number" name="goods_quantity[]" value="{{ item.количество or '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Вес и габариты</label>
+                        <input type="text" name="goods_weight[]" value="{{ item.вес_и_габариты or '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Сумма (₽)</label>
+                        <input type="number" name="goods_sum[]" step="0.01" value="{{ item.сумма or '' }}">
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <button type="button" class="add-goods-btn" onclick="addGoods()">+ Добавить груз</button>
+
+    <!-- СКРЫТОЕ ПОЛЕ ДЛЯ ДАННЫХ О ГРУЗАХ -->
+    <input type="hidden" name="goods_data" id="goods_data">
+    <!-- СКРЫТОЕ ПОЛЕ ДЛЯ ДАННЫХ О ТРАНСПОРТЕ -->
+    <input type="hidden" name="transport_data" id="transport_data">
+
+    <!-- Условия перевозки -->
+    <h3>📋 Условия перевозки</h3>
+
+    <div class="form-group">
+        <label for="loading_date">Дата погрузки</label>
+        <input type="text" id="loading_date" name="дата_погрузки" placeholder="ДД.ММ.ГГГГ" value="{{ conditions.дата_погрузки if conditions else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="loading_time">Время подачи транспорта</label>
+        <input type="text" id="loading_time" name="время_подачи_транспорта" value="{{ conditions.время_подачи_транспорта if conditions else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="loading_from">Погрузка с</label>
+        <input type="text" id="loading_from" name="погрузка_с" placeholder="ДД.ММ.ГГГГ" value="{{ conditions.погрузка_с if conditions else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="loading_to">Погрузка по</label>
+        <input type="text" id="loading_to" name="погрузка_по" placeholder="ДД.ММ.ГГГГ" value="{{ conditions.погрузка_по if conditions else '' }}">
+    </div>
+
+<!--    <div class="form-group">-->
+<!--        <label for="loaded_by">Погрузка осуществляется</label>-->
+<!--        <input type="text" id="loaded_by" name="погрузка_осуществляется" value="{{ conditions.погрузка_осуществляется if conditions else '' }}">-->
+<!--    </div>-->
+    <!-- Погрузка осуществляется -->
+    <div class="form-group">
+        <label for="loaded_by">Погрузка осуществляется</label>
+        <select id="loaded_by" name="погрузка_осуществляется">
+            <option value="">Выберите...</option>
+            {% for option in loading_options %}
+            <option value="{{ option }}" {% if conditions and conditions.погрузка_осуществляется == option %}selected{% endif %}>
+                {{ option }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="transport_from">Перевозка с</label>
+        <input type="text" id="transport_from" name="перевозка_с" placeholder="ДД.ММ.ГГГГ" value="{{ conditions.перевозка_с if conditions else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="transport_to">Перевозка по</label>
+        <input type="text" id="transport_to" name="перевозка_по" placeholder="ДД.ММ.ГГГГ" value="{{ conditions.перевозка_по if conditions else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="unload_from">Разгрузка с</label>
+        <input type="text" id="unload_from" name="разгрузка_с" placeholder="ДД.ММ.ГГГГ" value="{{ conditions.разгрузка_с if conditions else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="unload_to">Разгрузка по</label>
+        <input type="text" id="unload_to" name="разгрузка_по" placeholder="ДД.ММ.ГГГГ" value="{{ conditions.разгрузка_по if conditions else '' }}">
+    </div>
+
+<!--    <div class="form-group">-->
+<!--        <label for="unloaded_by">Разгрузка осуществляется</label>-->
+<!--        <input type="text" id="unloaded_by" name="разгрузка_осуществляется" value="{{ conditions.разгрузка_осуществляется if conditions else '' }}">-->
+<!--    </div>-->
+        <!-- Разгрузка осуществляется -->
+    <div class="form-group">
+        <label for="unloaded_by">Разгрузка осуществляется</label>
+        <select id="unloaded_by" name="разгрузка_осуществляется">
+            <option value="">Выберите...</option>
+            {% for option in loading_options %}
+            <option value="{{ option }}" {% if conditions and conditions.разгрузка_осуществляется == option %}selected{% endif %}>
+                {{ option }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="agreement_date">Срок согласования</label>
+        <input type="text" id="agreement_date" name="срок_согласования" placeholder="ДД.ММ.ГГГГ" value="{{ conditions.срок_согласования if conditions else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="notes">Особые условия</label>
+        <textarea id="notes" name="особые_условия" rows="3">{{ conditions.особые_условия if conditions else '' }}</textarea>
+    </div>
+
+    <!-- Транспортные средства -->
+    <h3>🚚 Транспортные средства</h3>
+
+    <div id="transport-container">
+        {% if vehicles %}
+            {% for vehicle in vehicles %}
+            <div class="transport-item" data-index="{{ loop.index0 }}">
+                <div class="transport-header" onclick="toggleTransport(this)">
+                    <h4>Транспорт {{ loop.index }}</h4>
+                    <button type="button" class="remove-transport" onclick="removeTransport(this)">✖ Удалить</button>
+                </div>
+                <div class="transport-collapse">
+                    <div class="form-group">
+                        <label>Тип транспорта</label>
+                        <select name="transport_type[]" class="transport-type">
+                            <option value="">Выберите тип</option>
+                            {% for tt in transport_types %}
+                            <option value="{{ tt.id }}" {% if vehicle.id_типа == tt.id %}selected{% endif %}>
+                                {{ tt.наименование }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <button type="button" class="add-transport-btn" onclick="addTransport()">+ Добавить транспорт</button>
+
+    <!-- Адреса перевозки -->
+    <h3>📍 Адреса перевозки</h3>
+
+    <!-- Адрес отправления -->
+    <div class="form-group">
+        <label>Адрес отправления</label>
+    </div>
+
+    <div class="form-group">
+        <label for="from_region">Регион/Область/Край</label>
+        <input type="text" id="from_region" name="from_region" value="{{ address_from.region if address_from else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="from_settlement">Населенный пункт (город/село)</label>
+        <input type="text" id="from_settlement" name="from_settlement" value="{{ address_from.settlement if address_from else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="from_street">Улица</label>
+        <input type="text" id="from_street" name="from_street" value="{{ address_from.street if address_from else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="from_detail">Уточнение (дом, строение, офис)</label>
+        <input type="text" id="from_detail" name="from_detail" value="{{ address_from.detail if address_from else '' }}">
+    </div>
+
+    <!-- Адрес назначения -->
+    <div class="form-group">
+        <label>Адрес назначения</label>
+    </div>
+
+    <div class="form-group">
+        <label for="to_region">Регион/Область/Край</label>
+        <input type="text" id="to_region" name="to_region" value="{{ address_to.region if address_to else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="to_settlement">Населенный пункт (город/село)</label>
+        <input type="text" id="to_settlement" name="to_settlement" value="{{ address_to.settlement if address_to else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="to_street">Улица</label>
+        <input type="text" id="to_street" name="to_street" value="{{ address_to.street if address_to else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="to_detail">Уточнение (дом, строение, офис)</label>
+        <input type="text" id="to_detail" name="to_detail" value="{{ address_to.detail if address_to else '' }}">
+    </div>
+
+    <!-- Статус -->
+    <div class="form-group">
+        <label for="status" class="required">Статус</label>
+        <select id="status" name="статус" required>
+            <option value="">Выберите статус</option>
+            {% for status in available_statuses %}
+            <option value="{{ status }}" {% if application and application.статус == status %}selected{% endif %}>
+                {{ status }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+let goodsCount = {{ goods|length if goods else 0 }};
+// Глобальная переменная с типами транспорта
+const transportTypesList = {{ transport_types|tojson|safe }};
+
+function toggleGoods(header) {
+    const collapse = header.nextElementSibling;
+    collapse.classList.toggle('collapsed');
+}
+
+function addGoods() {
+    const container = document.getElementById('goods-container');
+    const index = goodsCount;
+    const newGoods = document.createElement('div');
+    newGoods.className = 'goods-item';
+    newGoods.setAttribute('data-index', index);
+    newGoods.innerHTML = `
+        <div class="goods-header" onclick="toggleGoods(this)">
+            <h4>Груз ${index + 1}</h4>
+            <button type="button" class="remove-goods" onclick="removeGoods(this)">✖ Удалить</button>
+        </div>
+        <div class="goods-collapse">
+            <div class="form-group">
+                <label>Наименование груза</label>
+                <input type="text" name="goods_name[]" class="goods-name">
+            </div>
+            <div class="form-group">
+                <label>Характеристики</label>
+                <input type="text" name="goods_characteristics[]">
+            </div>
+            <div class="form-group">
+                <label>Единица измерения</label>
+                <input type="text" name="goods_unit[]">
+            </div>
+            <div class="form-group">
+                <label>Особые свойства</label>
+                <input type="text" name="goods_properties[]">
+            </div>
+            <div class="form-group">
+                <label>Цена за единицу (₽)</label>
+                <input type="number" name="goods_price[]" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Количество</label>
+                <input type="number" name="goods_quantity[]">
+            </div>
+            <div class="form-group">
+                <label>Вес и габариты</label>
+                <input type="text" name="goods_weight[]">
+            </div>
+            <div class="form-group">
+                <label>Сумма (₽)</label>
+                <input type="number" name="goods_sum[]" step="0.01">
+            </div>
+        </div>
+    `;
+    container.appendChild(newGoods);
+    goodsCount++;
+}
+
+function removeGoods(btn) {
+    const goodsItem = btn.closest('.goods-item');
+    if (goodsItem) {
+        goodsItem.remove();
+        // Перенумеровываем заголовки
+        const items = document.querySelectorAll('.goods-item');
+        items.forEach((item, idx) => {
+            const header = item.querySelector('.goods-header h4');
+            if (header) {
+                header.textContent = `Груз ${idx + 1}`;
+            }
+            item.setAttribute('data-index', idx);
+        });
+        goodsCount = items.length;
+    }
+}
+
+let transportCount = {{ vehicles|length if vehicles else 0 }};
+
+function toggleTransport(header) {
+    const collapse = header.nextElementSibling;
+    collapse.classList.toggle('collapsed');
+}
+
+function addTransport() {
+    const container = document.getElementById('transport-container');
+    const index = transportCount;
+    const newTransport = document.createElement('div');
+    newTransport.className = 'transport-item';
+    newTransport.setAttribute('data-index', index);
+
+    // Строим options из глобальной переменной
+    let optionsHtml = '';
+    for (const tt of transportTypesList) {
+        optionsHtml += `<option value="${tt.id}">${tt.наименование}</option>`;
+    }
+
+    newTransport.innerHTML = `
+        <div class="transport-header" onclick="toggleTransport(this)">
+            <h4>Транспорт ${index + 1}</h4>
+            <button type="button" class="remove-transport" onclick="removeTransport(this)">✖ Удалить</button>
+        </div>
+        <div class="transport-collapse">
+            <div class="form-group">
+                <label>Тип транспорта</label>
+                <select name="transport_type[]" class="transport-type">
+                    <option value="">Выберите тип</option>
+                    ${optionsHtml}
+                </select>
+            </div>
+        </div>
+    `;
+    container.appendChild(newTransport);
+    transportCount++;
+}
+
+function removeTransport(btn) {
+    const transportItem = btn.closest('.transport-item');
+    if (transportItem) {
+        transportItem.remove();
+        const items = document.querySelectorAll('.transport-item');
+        items.forEach((item, idx) => {
+            const header = item.querySelector('.transport-header h4');
+            if (header) {
+                header.textContent = `Транспорт ${idx + 1}`;
+            }
+            item.setAttribute('data-index', idx);
+        });
+        transportCount = items.length;
+    }
+}
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            // Собираем данные о грузах
+            const goodsList = [];
+            const goodsItems = document.querySelectorAll('.goods-item');
+
+            goodsItems.forEach(item => {
+                const goodsData = {
+                    name: item.querySelector('[name="goods_name[]"]')?.value || '',
+                    characteristics: item.querySelector('[name="goods_characteristics[]"]')?.value || '',
+                    unit: item.querySelector('[name="goods_unit[]"]')?.value || '',
+                    properties: item.querySelector('[name="goods_properties[]"]')?.value || '',
+                    price: item.querySelector('[name="goods_price[]"]')?.value || '',
+                    quantity: item.querySelector('[name="goods_quantity[]"]')?.value || '',
+                    weight: item.querySelector('[name="goods_weight[]"]')?.value || '',
+                    sum: item.querySelector('[name="goods_sum[]"]')?.value || ''
+                };
+                goodsList.push(goodsData);
+            });
+
+            // Заполняем скрытое поле для грузов (DOM-элемент)
+            const goodsInput = document.getElementById('goods_data');
+            if (goodsInput) {
+                goodsInput.value = JSON.stringify(goodsList);
+                console.log('goods_data заполнено:', goodsInput.value);
+            }
+
+            // Собираем данные о транспорте
+            const transportList = [];
+            const transportItems = document.querySelectorAll('.transport-item');
+
+            transportItems.forEach(item => {
+                const transportData = {
+                    type_id: item.querySelector('[name="transport_type[]"]')?.value || ''
+                };
+                if (transportData.type_id) {
+                    transportList.push(transportData);
+                }
+            });
+
+            // Заполняем скрытое поле для транспорта (DOM-элемент)
+            const transportInput = document.getElementById('transport_data');
+            if (transportInput) {
+                transportInput.value = JSON.stringify(transportList);
+                console.log('transport_data заполнено:', transportInput.value);
+            }
+
+            // НЕ создаем formData
+            // НЕ делаем fetch
+            // Форма отправится сама со всеми заполненными полями
+        });
+    }
+});
+
+</script>
+{% endblock %}

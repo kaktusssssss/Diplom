@@ -1,0 +1,92 @@
+{% extends "forms/base_form.html" %}
+
+{% block form_fields %}
+    <!-- ФИО клиента - скрытое поле для редактирования -->
+    <input type="hidden" name="фио" value="{{ check.плательщик if check else '' }}">
+
+    <!-- ID договора - скрытое поле для редактирования -->
+    <input type="hidden" name="id_договора" value="{{ check.id_договора if check else '' }}">
+
+    <div class="form-group">
+        <label for="client_name" class="required">ФИО клиента</label>
+        <input type="text" id="client_name" name="клиент"
+               value="{{ check.плательщик if check else '' }}"
+               {% if check %}readonly disabled{% endif %} required>
+    </div>
+
+    <div class="form-group">
+        <label for="contract" class="required">Договор</label>
+        <select id="contract" name="договор_id" required>
+            {% if check %}
+                <!-- Режим редактирования: показываем текущий договор -->
+                <option value="{{ check.id_договора }}" selected>
+                    {{ check.номер_договора }}
+                </option>
+            {% else %}
+                <!-- Режим добавления: пустой список -->
+                <option value="">Сначала введите ФИО клиента</option>
+            {% endif %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="amount" class="required">Сумма, ₽</label>
+        <input type="number" id="amount" name="сумма" step="0.01"
+               value="{{ check.сумма if check else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="date" class="required">Срок оплаты</label>
+        <input type="text" id="date" name="срок_оплаты" placeholder="ДД.ММ.ГГГГ"
+               value="{{ check.срок_оплаты if check else '' }}" required>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Только для режима добавления (когда нет check)
+    {% if not check %}
+    const clientNameInput = document.getElementById('client_name');
+    const contractSelect = document.getElementById('contract');
+    let timeoutId = null;
+
+    clientNameInput.addEventListener('input', function() {
+        const clientName = this.value.trim();
+
+        if (timeoutId) clearTimeout(timeoutId);
+
+        if (clientName.length < 2) {
+            contractSelect.innerHTML = '<option value="">Введите ФИО клиента (мин. 2 символа)</option>';
+            return;
+        }
+
+        timeoutId = setTimeout(() => {
+            contractSelect.innerHTML = '<option value="">Загрузка...</option>';
+
+            fetch(`/api/clients/${encodeURIComponent(clientName)}/contracts`)
+                .then(response => response.json())
+                .then(contracts => {
+                    if (contracts.length === 0) {
+                        contractSelect.innerHTML = '<option value="">Клиент не найден или нет договоров</option>';
+                    } else {
+                        contractSelect.innerHTML = '<option value="">Выберите договор</option>';
+                        contracts.forEach(contract => {
+                            const option = document.createElement('option');
+                            option.value = contract.id_договор;
+                            option.textContent = `${contract.номер} (дата: ${contract.дата})`;
+                            contractSelect.appendChild(option);
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Ошибка:', error);
+                    contractSelect.innerHTML = '<option value="">Ошибка загрузки</option>';
+                });
+        }, 500);
+    });
+    {% endif %}
+});
+</script>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "components/table_base.html" %}
+
+{% block table_content %}
+    {% set columns = [
+        {'key': 'id', 'title': 'Номер'},
+        {'key': 'клиент', 'title': 'Клиент'},
+        {'key': 'договор', 'title': 'Договор'},
+        {'key': 'дата_подписания', 'title': 'Дата подписания'},
+        {'key': 'сумма', 'title': 'Сумма'},
+        {'key': 'статус', 'title': 'Статус'}
+    ] %}
+
+    {% with
+        columns=columns,
+        rows=applications,
+        search_placeholder='заявку',
+        info_text=info_text
+    %}
+        {% include "components/table.html" %}
+    {% endwith %}
+
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Скрываем ненужные кнопки
+    const deleteBtn = document.getElementById('delete-action');
+    if (deleteBtn) {
+        deleteBtn.style.display = 'none';
+    }
+
+    // Настройка кнопки добавления
+    const addBtn = document.getElementById('add-action');
+    if (addBtn) {
+        addBtn.href = '/applications/add';
+        addBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = '/applications/add';
+        });
+    }
+
+    // Настройка кнопки редактирования
+    const editBtn = document.getElementById('edit-action');
+    if (editBtn) {
+        editBtn.addEventListener('click', function(e) {
+            const selected = document.querySelector('.item-checkbox:checked');
+            if (selected) {
+                e.preventDefault();
+                window.location.href = `/applications/edit/${selected.value}`;
+            }
+        });
+    }
+
+    const table = document.querySelector('.data-table');
+    if (table) {
+        table.addEventListener('click', function(e) {
+            // Проверяем, кликнули ли по чекбоксу или по элементу внутри чекбокса
+            if (e.target.type === 'checkbox' || e.target.closest('.item-checkbox')) {
+                console.log('Клик по чекбоксу — игнорируем');
+                return;
+            }
+
+            // Находим строку
+            const row = e.target.closest('tr');
+            if (!row) return;
+
+            // Находим чекбокс в этой строке и берем его значение
+            const checkbox = row.querySelector('.item-checkbox');
+            if (checkbox && checkbox.value) {
+                const contractId = checkbox.value;
+                window.location.href = `/applications/${contractId}/detail`;
+            }
+        });
+    }
+
+});
+
+</script>
+{% endblock %}

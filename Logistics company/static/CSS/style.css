@@ -1,0 +1,542 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', 'Arial', sans-serif;
+}
+
+body {
+    margin: 0;
+    min-width: 1440px;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px 80px;
+    max-height: 91px;
+}
+
+.icon-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.logo-svg {
+    width: 28px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.header_title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #162E3C;
+    white-space: nowrap;
+}
+
+.tagline {
+    padding: 0 20px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #555;
+    flex: 2;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 5;
+    gap: 20px;
+}
+
+.contact-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+    justify-content: center;
+    height: 100%;
+}
+
+.contact-block span:last-child {
+    margin-top: -2px; /* немного поднимаем "Заказать звонок" */
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.contact-text {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #555;
+    text-align: left;
+}
+
+.phone {
+    font-size: 20px;
+    color: #162E3C;
+}
+
+.callback-btn {
+    background-color: #162E3C;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 64px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    height: 44px;
+}
+
+.callback-btn:hover {
+    background-color: #2c4a5b;
+}
+
+.divider {
+    height: 18px;
+    background-color: #FAD240;
+    width: 100%;
+}
+
+#description {
+    width: 100%;
+    height: 613px;
+    background-color: #162E3C;
+    display: flex;
+    justify-content: flex-start; /* изменено с center на flex-start */
+    align-items: stretch; /* растягиваем содержимое */
+    color: white;
+    font-size: 32px;
+    overflow: hidden; /* чтобы изображение не выходило за границы */
+}
+
+.des {
+    height: 100%; /* занимает всю высоту родителя */
+    width: 50%; /* половина ширины */
+}
+
+.des img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* заполняет область с сохранением пропорций */
+    object-position: left; /* выравнивание по левому краю */
+}
+
+.background-image {
+    filter:
+        brightness(1.1)     /* Exposure - немного увеличить яркость */
+        contrast(1.2)      /* Contrast - увеличить контрастность */
+        saturate(1.1)       /* Saturation - немного увеличить насыщенность */
+        hue-rotate(-5deg)   /* Temperature/Tint - небольшой сдвиг оттенка */
+        brightness(0.95)    /* Shadows - немного затемнить тени */;
+}
+
+.request {
+    position: relative;
+    width: 50%; /* или нужная ширина */
+    height: 100%;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #162E3C;
+    opacity: 0.4; /* 40% прозрачность */
+}
+
+
+.consultation-text {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    /* text-align: left;  */
+    z-index: 10;
+}
+
+.consultation-title {
+    color: white;
+    font-size: 40px;
+    margin-bottom: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.consultation-detail-text {
+    font-size: 16px;
+    color: white;
+    text-align: left;
+    padding-left: 3px;
+}
+
+.form-container {
+    margin-top: 30px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 80%;
+    width: 365px;
+    height: 415px;
+    margin-top: 110px;
+}
+
+.consultation-form {
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.consultation-form label {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 15px;
+    display: block;
+    text-align: left;
+    font-weight: bold;
+}
+
+.consultation-form input {
+    height: 50px;
+    padding: 15px;
+    border: 2px solid rgba(255, 255, 255, 1);
+    border-radius: 0;
+    font-size: 16px;
+    background: transparent;
+    color: white;
+    outline: none;
+    width: 100%;
+    display: block;
+}
+
+.consultation-button{
+    width: 370px;
+    height: 51px;
+    background-color: #B5C1C0;
+    color: #162E3C;
+    border-radius: 15px;
+    margin-top: 40px;
+    font-size: 20px;
+    transition: all 0.3s ease; /* плавная анимация */
+    cursor: pointer;
+    border: none;
+}
+
+.consultation-button:hover {
+    background-color: #848e8d;; /* немного темнее */
+    transform: translateY(-2px); /* легкий подъем */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* тень для эффекта поднятия */
+}
+
+.guarantees{
+    width: 1440px;
+    height: 406px;
+    margin-bottom: 73px;
+    margin-top: 0;
+    display: flex;
+    justify-content: center; /* центрирование по горизонтали */
+    align-items: flex-end;
+}
+
+.guarantees img{
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+
+.cost-colculation{
+    margin-top: 73px;
+    background-color: #162E3C;
+    width: 1280px; /* ширина блока */
+    height: 669px; /* высота блока */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0; /* убираем внутренние отступы */
+    border-radius: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: center; */
+}
+
+.cost-colculation .title {
+    color: white;
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 36px; /* вертикальное расстояние между title и формой */
+    margin-top: 78px;
+}
+
+.form-cost {
+    margin-left: 150px;
+    margin-right: 150px;
+    height: 340px;
+    width: 980px;
+    padding: 0 48px; /* отступы от стенок контейнера */
+}
+
+.colculation-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* два столбца */
+    grid-template-rows: auto auto auto; /* три строки */
+    gap: 20px 78px;
+    /* gap: 77px 78px; горизонтальный и вертикальный gap */
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    padding: 0 3px; /* вертикальный и горизонтальный padding внутри ячеек */
+    width: 355px;
+}
+
+.colculation-form label {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+
+.colculation-form input {
+    height: 51px;
+    /* padding: 12px; */
+    border: 2px solid rgba(255, 255, 255, 1);
+    font-size: 16px;
+    background: transparent;
+    color: white;
+    outline: none;
+    width: 100%;
+}
+
+.colculation-form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.colculation-button {
+    grid-column: span 2; /* кнопка занимает оба столбца */
+    width: 417px;
+    height: 59px;
+    background-color: #FAD240;
+    color: #162E3C;
+    border: none;
+    border-radius: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    margin-bottom: 54px;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    justify-self: center; /* центрирование по горизонтали внутри grid */
+}
+
+.colculation-button:hover {
+    background-color: #c9a834;
+    transform: translateY(-2px);
+}
+.deliver-way{
+    justify-self: center;
+    margin-top: 93px;
+    margin-bottom: 93px;
+}
+/* footer{
+    height: 94px;
+    background-color: #162E3C;
+} */
+
+footer {
+    height: 94px;
+    background-color: #162E3C;
+    display: flex;
+    /* justify-content: center;
+    align-items: center; */
+    padding: 0 80px;
+}
+
+.icon-container-footer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-container-footer img {
+    width: 28px;
+    height: 26px;
+}
+
+.footer_title {
+    color: white;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0;
+}
+
+
+/* Модальное окно расчета стоимости*/
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.result-modal {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.result-details {
+    margin: 20px 0;
+}
+
+.result-note {
+    font-size: 14px;
+    color: #666;
+    font-style: italic;
+}
+
+.result-modal button {
+    background-color: #FAD240;
+    color: #162E3C;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.result-modal button:hover {
+    background-color: #c9a834;
+    transform: translateY(-2px);
+}
+
+/* Автодополнение - темная тема */
+.form-group {
+    position: relative;
+}
+
+.autocomplete-suggestions {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background: #162E3C;
+    border-radius: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border: 1px solid #FAD240;
+    display: none;
+}
+
+/* Стилизация скроллбара */
+.autocomplete-suggestions::-webkit-scrollbar {
+    width: 6px;
+}
+
+.autocomplete-suggestions::-webkit-scrollbar-track {
+    background: #0F212D;
+    border-radius: 3px;
+}
+
+.autocomplete-suggestions::-webkit-scrollbar-thumb {
+    background: #FAD240;
+    border-radius: 3px;
+}
+
+.autocomplete-suggestions::-webkit-scrollbar-thumb:hover {
+    background: #e6c12e;
+}
+
+.autocomplete-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(250, 210, 64, 0.2);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: all 0.2s ease;
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item:hover {
+    background-color: #FAD240;
+    color: #162E3C;
+    padding-left: 20px;
+}
+
+/* Акцент на вводимом тексте */
+.autocomplete-item strong {
+    color: #FAD240;
+    font-weight: 600;
+}
+
+.autocomplete-item:hover strong {
+    color: #162E3C;
+}
+
+/* Анимация появления */
+.autocomplete-suggestions {
+    animation: fadeInUp 0.2s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
